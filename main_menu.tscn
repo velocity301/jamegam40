@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3 uid="uid://dpjftqsryfuyc"]
+
+[ext_resource type="Texture2D" uid="uid://m5xafttff4le" path="res://assets/main_menu/main_menu_background.png" id="1_5gprv"]
+[ext_resource type="Texture2D" uid="uid://c4fwr2ydgk7ap" path="res://assets/main_menu/game_title.png" id="2_ase6c"]
+[ext_resource type="Script" uid="uid://b8i4ff8kf6o83" path="res://start_button.gd" id="3_fu7sn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ri33q"]
+texture = ExtResource("1_5gprv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stau6"]
+texture = ExtResource("2_ase6c")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jg02y"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ri33q")
+
+[node name="GameTitle" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 266.0
+offset_top = -120.0
+offset_right = -178.0
+offset_bottom = -522.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_stau6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.5
+offset_top = -140.0
+offset_right = 255.5
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_jg02y")
+text = "Start Game"
+script = ExtResource("3_fu7sn")
+
+[node name="ExitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_jg02y")
+text = "Exit Game"
