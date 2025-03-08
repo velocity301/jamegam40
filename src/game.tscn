@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://bcjw3akkhpobs"]
+
+[ext_resource type="Script" uid="uid://ckjulxc8ecig2" path="res://src/player.gd" id="1_7uq6d"]
+[ext_resource type="Texture2D" uid="uid://bth25uf5w5v2l" path="res://assets/game_scene/player_sprite.png" id="2_3msxb"]
+[ext_resource type="PackedScene" uid="uid://d1tvrd8ci0vkm" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
+[ext_resource type="PackedScene" uid="uid://bklmiib0cmfpl" path="res://src/user_interfaces/popups/popups.tscn" id="4_kc8ui"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xq6wo"]
+radius = 25.0
+
+[node name="Game" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(932, 955)
+script = ExtResource("1_7uq6d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_3msxb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_xq6wo")
+
+[node name="AdSpawner" parent="." instance=ExtResource("3_xq6wo")]
+
+[node name="Popups" parent="." instance=ExtResource("4_kc8ui")]

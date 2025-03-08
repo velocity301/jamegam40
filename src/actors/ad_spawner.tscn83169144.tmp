@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1tvrd8ci0vkm"]
+
+[ext_resource type="PackedScene" uid="uid://b4gsq3kjmybuk" path="res://src/actors/popup_pickup.tscn" id="1_bwita"]
+
+[sub_resource type="GDScript" id="GDScript_k85bu"]
+script/source = "extends Node2D
+
+@export var popup_pickup_scene: PackedScene
+@export var popup_window_scene: PackedScene  # Assign this in the editor
+@export var spawn_area: Vector2 = Vector2(1920, 1080)
+@export var spawn_interval: float = 2.0  
+
+func _ready():
+	var timer = Timer.new()
+	timer.wait_time = spawn_interval
+	timer.autostart = true
+	timer.one_shot = false
+	timer.timeout.connect(spawn_popup_pickup)
+	add_child(timer)  
+	spawn_popup_pickup()
+
+func spawn_popup_pickup():
+	if popup_pickup_scene:
+		var popup_pickup = popup_pickup_scene.instantiate()
+		popup_pickup.position = Vector2(randf_range(0, spawn_area.x), randf_range(0, spawn_area.y))
+		
+		# Assign popup window scene
+		popup_pickup.popup_window_scene = popup_window_scene
+
+		var player = get_parent().get_node(\"Player\")
+		if player:
+			popup_pickup.collected.connect(player.add_score)
+
+		add_child(popup_pickup)
+"
+
+[sub_resource type="GDScript" id="GDScript_huca6"]
+script/source = "extends Window
+
+signal confirmed  # Signal to notify when OK is clicked
+
+func _ready():
+	var ok_button = $VBoxContainer/Button
+	ok_button.connect(\"pressed\", _on_ok_pressed)
+
+func _on_ok_pressed():
+	confirmed.emit()  # Notify the main game
+	queue_free()  # Close the popup
+"
+
+[sub_resource type="PackedScene" id="PackedScene_v1f8m"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("PopupWindowCanvasLayer", "CanvasLayer", "Window", "script", "VBoxContainer", "offset_right", "offset_bottom", "size_flags_horizontal", "size_flags_vertical", "Label", "layout_mode", "OKButton", "text", "Button"),
+"node_count": 5,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 0, 0, 2, 2, -1, 1, 3, 0, 0, 1, 0, 4, 4, -1, 4, 5, 1, 6, 2, 7, 3, 8, 3, 0, 2, 0, 9, 9, -1, 1, 10, 4, 0, 2, 0, 13, 11, -1, 2, 10, 4, 12, 5, 0),
+"variants": [SubResource("GDScript_huca6"), 100.0, 99.0, 4, 2, "OK"],
+"version": 3
+}
+
+[node name="AdSpawner" type="Node2D"]
+script = SubResource("GDScript_k85bu")
+popup_pickup_scene = ExtResource("1_bwita")
+popup_window_scene = SubResource("PackedScene_v1f8m")
