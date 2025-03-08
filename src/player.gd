@@ -13,6 +13,10 @@ func _process(delta):
 	update_sprite_animation(direction)
 	velocity = direction * speed * Global.game_speed
 	move_and_slide()
+	# Clamp the position to stay within 1920x1080
+	position.x = clamp(position.x, 16, 1904)
+	position.y = clamp(position.y, 168, 1048)
+
 
 func update_sprite_animation(direction: Vector2):
 	if direction.x > 0:
