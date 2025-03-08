@@ -8,7 +8,11 @@ script/source = "extends Node2D
 @export var popup_pickup_scene: PackedScene
 @export var popup_window_scene: PackedScene  # Assign this in the editor
 @export var spawn_area: Vector2 = Vector2(1920, 1080)
+<<<<<<< Updated upstream
 @export var spawn_interval: float = 2.0 / Global.game_speed 
+=======
+@export var spawn_interval: float = 2.0
+>>>>>>> Stashed changes
 
 func _ready():
 	var timer = Timer.new()

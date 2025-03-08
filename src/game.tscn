@@ -461,7 +461,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xq6wo"]
-radius = 25.0
+radius = 47.0956
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_bs6l1")
