@@ -9,6 +9,7 @@ script/source = "extends Node2D
 @export var popup_window_scene: PackedScene  # Assign this in the editor
 @export var spawn_area: Vector2 = Vector2(1920, 1080)
 @export var spawn_interval: float = 2.0 / Global.game_speed 
+@onready var turret: AnimatedSprite2D = $Turret
 
 
 func _ready():
@@ -18,12 +19,14 @@ func _ready():
 	timer.one_shot = false
 	timer.timeout.connect(spawn_popup_pickup)
 	add_child(timer)  
-	spawn_popup_pickup()
+	#spawn_popup_pickup()
 
 func spawn_popup_pickup():
 	if popup_pickup_scene:
 		var popup_pickup = popup_pickup_scene.instantiate()
-		popup_pickup.position = Vector2(randf_range(0, spawn_area.x-20), randf_range(168, spawn_area.y-20))
+		popup_pickup.position = turret.position
+		
+		#popup_pickup.position = Vector2(randf_range(0, 1900), randf_range(168, 1060))
 		
 		# Assign popup window scene
 		popup_pickup.popup_window_scene = popup_window_scene

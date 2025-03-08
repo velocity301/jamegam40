@@ -5,15 +5,19 @@ const POPUP_BASE_PATH = "res://src/user_interfaces/popups/popup_"
 signal collected  # Signal emitted when picked up
 
 @onready var popups: Control = $/root/Game/Popups
-
+@onready var tween = get_tree().create_tween()
+@onready var ad_spawner: Node2D = $AdSpawner
 @export var popup_window_scene: PackedScene  # Reference to popup window scene, set in the inspector
 var PopupScene = preload("res://src/user_interfaces/popups/popup_2.tscn")
 var countdown_timer: Timer
 var timer_duration = Global.default_popup_time
 
+
 func _ready():
 	connect("body_entered", _on_body_entered)
+	var target_position = Vector2(randf_range(0, 1900)-957, randf_range(168, 1060)-61)
 	start_countdown_timer()
+	move_to_target(target_position)
 
 func _process(delta: float) -> void:
 	pass
@@ -21,7 +25,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body):
 	if body.is_in_group("player"):  
 		#collected.emit()  # Notify that it was picked up
-		spawn_popup_window(position, countdown_timer.time_left)
+		spawn_popup_window(position+Vector2(957,61), countdown_timer.time_left)
 		queue_free()  # Remove the pickup
 
 func spawn_popup_window(position, time_remaining):
@@ -43,8 +47,6 @@ func spawn_popup_window(position, time_remaining):
 	position.x = min(position.x, max_x)
 	position.y = min(position.y, max_y)
 
-	
-	
 	popup_instance.time_remaining = time_remaining
 	popup_instance.position = position
 
@@ -74,3 +76,6 @@ func start_countdown_timer():
 	countdown_timer.connect("timeout", _on_timer_timeout)
 func _on_timer_timeout():
 	Global.lives -= 1
+
+func move_to_target(target_position: Vector2):
+	tween.tween_property(self, "position", target_position, 1.0).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
