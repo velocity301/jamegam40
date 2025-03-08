@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://bcjw3akkhpobs"]
+[gd_scene load_steps=7 format=3 uid="uid://bcjw3akkhpobs"]
 
 [ext_resource type="Script" uid="uid://ckjulxc8ecig2" path="res://src/player.gd" id="1_7uq6d"]
+[ext_resource type="Script" uid="uid://dcnkki4yh7lcs" path="res://src/game.gd" id="1_bs6l1"]
 [ext_resource type="Texture2D" uid="uid://bth25uf5w5v2l" path="res://assets/game_scene/player_sprite.png" id="2_3msxb"]
 [ext_resource type="PackedScene" uid="uid://d1tvrd8ci0vkm" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
 [ext_resource type="PackedScene" uid="uid://bklmiib0cmfpl" path="res://src/user_interfaces/popups/popups.tscn" id="4_kc8ui"]
@@ -9,6 +10,11 @@
 radius = 25.0
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_bs6l1")
+game_speed_scale = null
+
+[node name="SpeedTimer" type="Timer" parent="."]
+autostart = true
 
 [node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
 position = Vector2(932, 955)

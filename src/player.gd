@@ -10,7 +10,7 @@ func _process(delta):
 	if direction.length() > 0:
 		direction = direction.normalized()
 
-	velocity = direction * speed
+	velocity = direction * speed * Global.game_speed
 	move_and_slide()
 
 func add_score():
