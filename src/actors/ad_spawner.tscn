@@ -22,7 +22,7 @@ func _ready():
 func spawn_popup_pickup():
 	if popup_pickup_scene:
 		var popup_pickup = popup_pickup_scene.instantiate()
-		popup_pickup.position = Vector2(randf_range(0, spawn_area.x), randf_range(0, spawn_area.y))
+		popup_pickup.position = Vector2(randf_range(0, spawn_area.x-20), randf_range(168, spawn_area.y-20))
 		
 		# Assign popup window scene
 		popup_pickup.popup_window_scene = popup_window_scene
