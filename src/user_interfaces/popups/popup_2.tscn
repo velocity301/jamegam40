@@ -1,0 +1,107 @@
+[gd_scene load_steps=14 format=3 uid="uid://cq26kppdtykva"]
+
+[ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_amg1k"]
+[ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_wo6ah"]
+[ext_resource type="Script" uid="uid://og7watsn2pfh" path="res://src/user_interfaces/popups/popup_1.gd" id="3_brjs5"]
+[ext_resource type="Texture2D" uid="uid://08qluxnq6yfq" path="res://assets/user_interfaces/Windows98like_Xbutton_unpressed.png" id="4_5kkuw"]
+[ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_xwka8"]
+[ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="6_ubenk"]
+[ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="7_ld57l"]
+
+[sub_resource type="Theme" id="Theme_j7vdm"]
+default_font = ExtResource("1_amg1k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5a837"]
+texture = ExtResource("2_wo6ah")
+
+[sub_resource type="Gradient" id="Gradient_csnjw"]
+colors = PackedColorArray(0, 0, 0.290196, 1, 0.0819579, 0.362911, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6xt77"]
+gradient = SubResource("Gradient_csnjw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ylp83"]
+texture = SubResource("GradientTexture2D_6xt77")
+
+[sub_resource type="Theme" id="Theme_7tlpt"]
+default_font = ExtResource("1_amg1k")
+
+[node name="Popup1" type="Panel"]
+custom_minimum_size = Vector2(400, 300)
+offset_right = 400.0
+offset_bottom = 300.0
+theme = SubResource("Theme_j7vdm")
+theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
+script = ExtResource("3_brjs5")
+
+[node name="TitleBar" type="Panel" parent="."]
+custom_minimum_size = Vector2(396, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
+
+[node name="TitleBarText" type="RichTextLabel" parent="TitleBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 342.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 28
+text = "Message Alert!"
+vertical_alignment = 1
+
+[node name="Close" type="TextureButton" parent="TitleBar"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -37.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 35.0
+grow_horizontal = 0
+texture_normal = ExtResource("4_5kkuw")
+texture_pressed = ExtResource("5_xwka8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="OKButton" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = 70.0
+offset_right = 88.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_ubenk")
+texture_pressed = ExtResource("7_ld57l")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="OKButtonText" type="RichTextLabel" parent="OKButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 172.0
+offset_bottom = 35.0
+mouse_filter = 2
+theme = SubResource("Theme_7tlpt")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_amg1k")
+theme_override_font_sizes/normal_font_size = 24
+text = "Cancel"
+horizontal_alignment = 1
+vertical_alignment = 1
