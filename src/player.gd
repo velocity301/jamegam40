@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 500.0
-
+@onready var sprite = $AnimatedSprite2D
 func _process(delta):
 	var direction := Vector2.ZERO
 	direction.x = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
@@ -9,9 +9,25 @@ func _process(delta):
 
 	if direction.length() > 0:
 		direction = direction.normalized()
-
+		update_sprite_animation(direction)  # Update sprite animation
+	update_sprite_animation(direction)
 	velocity = direction * speed * Global.game_speed
 	move_and_slide()
+
+func update_sprite_animation(direction: Vector2):
+	if direction.x > 0:
+		sprite.flip_h = false
+		sprite.play("walk_right")
+	elif direction.x < 0:
+		sprite.flip_h = true
+		sprite.play("walk_left")
+	elif direction.y > 0:
+		sprite.play("walk_down")
+	elif direction.y < 0:
+		sprite.play("walk_up")
+	else:
+		sprite.play("idle")  # Default idle animation
+
 
 func add_score():
 	Global.score += 1000 # combo multiplier

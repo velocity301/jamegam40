@@ -1,10 +1,14 @@
 extends Node
 
+@export var game_speed_scale: float = 5
+@export var lives: int = 3
+@export var default_popup_time: float = 15 #seconds
+@export var games_until_speed_increase_default: int = 3
+
 var game_speed: float = 1.0  # Initial game speed multiplier
-@export var game_speed_scale: float = 2
 var score: int = 0  # Global score
 var combo_multiplier = 1
-var health = 3
+var games_until_speed_increase: int = 3
 
 func increase_game_speed():
 	game_speed += game_speed_scale/100  # Increase speed by X%

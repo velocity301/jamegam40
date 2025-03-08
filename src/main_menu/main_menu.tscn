@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dpjftqsryfuyc"]
+[gd_scene load_steps=8 format=3 uid="uid://dpjftqsryfuyc"]
 
 [ext_resource type="Texture2D" uid="uid://m5xafttff4le" path="res://assets/main_menu/main_menu_background.png" id="1_o7ot1"]
 [ext_resource type="Texture2D" uid="uid://c4fwr2ydgk7ap" path="res://assets/main_menu/game_title.png" id="2_g8ye4"]
 [ext_resource type="Script" uid="uid://b8i4ff8kf6o83" path="res://src/main_menu/start_button.gd" id="3_i261q"]
+[ext_resource type="Script" uid="uid://bdabit3gox17d" path="res://src/main_menu/exit_button.gd" id="4_pwul8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ri33q"]
 texture = ExtResource("1_o7ot1")
@@ -84,3 +85,4 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_jg02y")
 theme_override_styles/hover = SubResource("StyleBoxFlat_jg02y")
 theme_override_styles/normal = SubResource("StyleBoxFlat_jg02y")
 text = "Exit Game"
+script = ExtResource("4_pwul8")
