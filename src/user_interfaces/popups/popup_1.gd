@@ -15,7 +15,7 @@ func _ready():
 	#$TitleBar.connect("gui_input", _on_title_bar_gui_input)
 
 func _on_close_button_pressed():
-	Global.health -= 1# Subtract health and close the window
+	Global.health -= 1 # Subtract health and close the window
 	queue_free()
 
 #func _on_maximize_button_pressed():
