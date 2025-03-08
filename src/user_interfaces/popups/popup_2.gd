@@ -79,7 +79,7 @@ func _on_ok_button_pressed():
 	game_completed()
 	
 func game_completed():
-	Global.add_score(1000*Global.game_speed*Global.combo_multiplier)# Close the window when OK is pressed
+	Global.add_score(1000*Global.game_speed*Global.combo_multiplier) # Close the window when OK is pressed
 	if Global.games_until_speed_increase == 0:
 		Global.increase_game_speed()
 		Global.games_until_speed_increase = Global.games_until_speed_increase_default
