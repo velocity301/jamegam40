@@ -6,6 +6,7 @@ extends VBoxContainer
 @onready var handle = $ScrollbarHandle
 @onready var scroll_text_vbox = $"../ScrollTextVbox"
 @onready var ok_button = $"../../Button Container/OKButton"
+@onready var ok_button_text = $"../../Button Container/OKButton/OKButtonText"
 var scroll_speed = 60 *  Global.game_speed  # How much to scroll per button press
 var min_handle_y # Minimum Y position for the handle
 var max_handle_y # Maximum Y position for the handle
@@ -54,4 +55,4 @@ func _update_handle_position(value = 0):
 	if handle_y >= max_handle_y:
 		ok_button.mouse_filter = MOUSE_FILTER_STOP
 		ok_button.texture_normal = normal_texture
-	
+		ok_button_text.add_theme_color_override("default_color", Color(0, 0, 0))
