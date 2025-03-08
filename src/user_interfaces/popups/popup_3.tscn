@@ -1,16 +1,15 @@
-[gd_scene load_steps=18 format=3 uid="uid://6svr8jhr004a"]
+[gd_scene load_steps=17 format=3 uid="uid://6svr8jhr004a"]
 
 [ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_cyx1x"]
 [ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_qfkig"]
 [ext_resource type="Script" uid="uid://dw5j2b1v1jgx7" path="res://src/user_interfaces/popups/popup_3.gd" id="3_cyx1x"]
 [ext_resource type="Texture2D" uid="uid://08qluxnq6yfq" path="res://assets/user_interfaces/Windows98like_Xbutton_unpressed.png" id="4_sniuq"]
 [ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_hwm54"]
+[ext_resource type="StyleBox" uid="uid://cvwa0qd2tv1cw" path="res://assets/user_interfaces/dropdown_theme/dropdown_theme1.tres" id="6_hwm54"]
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="6_ma6ff"]
 [ext_resource type="Texture2D" uid="uid://du1ywiwun85ba" path="res://assets/user_interfaces/Windows98like_downarrow_unpressed.png" id="6_sniuq"]
 [ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="7_dukw7"]
-[ext_resource type="Texture2D" uid="uid://cv2owdsysk7nh" path="res://assets/user_interfaces/Windows98like_downarrow_pressed.png" id="7_hwm54"]
-[ext_resource type="Script" uid="uid://didiro36emnkg" path="res://src/user_interfaces/popups/first_dropdown_button.gd" id="8_ma6ff"]
-[ext_resource type="Script" uid="uid://jbdaql6qdq83" path="res://src/user_interfaces/popups/second_dropdown_button.gd" id="9_hwm54"]
+[ext_resource type="Script" uid="uid://debh2k44i4pxi" path="res://src/user_interfaces/popups/first_dropdown_button.gd" id="8_ma6ff"]
 
 [sub_resource type="Theme" id="Theme_j7vdm"]
 default_font = ExtResource("1_cyx1x")
@@ -123,12 +122,42 @@ layout_mode = 2
 size_flags_vertical = 4
 alignment = 1
 
-[node name="CaptchaFirstDigit" type="PopupMenu" parent="PopUpContainer/DropdownContainer/DropdownMenu1Container"]
-
-[node name="FirstDropdownButton" type="TextureButton" parent="PopUpContainer/DropdownContainer/DropdownMenu1Container"]
+[node name="DropdownButton1" type="OptionButton" parent="PopUpContainer/DropdownContainer/DropdownMenu1Container"]
 layout_mode = 2
-texture_normal = ExtResource("6_sniuq")
-texture_pressed = ExtResource("7_hwm54")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/hover_pressed = ExtResource("6_hwm54")
+theme_override_styles/hover = ExtResource("6_hwm54")
+theme_override_styles/pressed = ExtResource("6_hwm54")
+theme_override_styles/normal = ExtResource("6_hwm54")
+theme_override_icons/arrow = ExtResource("6_sniuq")
+selected = 0
+item_count = 10
+popup/item_0/text = "0"
+popup/item_0/id = 0
+popup/item_1/text = "1"
+popup/item_1/id = 1
+popup/item_2/text = "2"
+popup/item_2/id = 2
+popup/item_3/text = "3"
+popup/item_3/id = 3
+popup/item_4/text = "4"
+popup/item_4/id = 4
+popup/item_5/text = "5"
+popup/item_5/id = 5
+popup/item_6/text = "6"
+popup/item_6/id = 6
+popup/item_7/text = "7"
+popup/item_7/id = 7
+popup/item_8/text = "8"
+popup/item_8/id = 8
+popup/item_9/text = "9"
+popup/item_9/id = 9
 script = ExtResource("8_ma6ff")
 
 [node name="DropdownMenu2Container" type="HBoxContainer" parent="PopUpContainer/DropdownContainer"]
@@ -137,13 +166,43 @@ layout_mode = 2
 size_flags_vertical = 4
 alignment = 1
 
-[node name="CaptchaSecondDigit" type="PopupMenu" parent="PopUpContainer/DropdownContainer/DropdownMenu2Container"]
-
-[node name="SecondDropdownButton" type="TextureButton" parent="PopUpContainer/DropdownContainer/DropdownMenu2Container"]
+[node name="DropdownButton2" type="OptionButton" parent="PopUpContainer/DropdownContainer/DropdownMenu2Container"]
 layout_mode = 2
-texture_normal = ExtResource("6_sniuq")
-texture_pressed = ExtResource("7_hwm54")
-script = ExtResource("9_hwm54")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/hover_pressed = ExtResource("6_hwm54")
+theme_override_styles/hover = ExtResource("6_hwm54")
+theme_override_styles/pressed = ExtResource("6_hwm54")
+theme_override_styles/normal = ExtResource("6_hwm54")
+theme_override_icons/arrow = ExtResource("6_sniuq")
+selected = 0
+item_count = 10
+popup/item_0/text = "0"
+popup/item_0/id = 0
+popup/item_1/text = "1"
+popup/item_1/id = 1
+popup/item_2/text = "2"
+popup/item_2/id = 2
+popup/item_3/text = "3"
+popup/item_3/id = 3
+popup/item_4/text = "4"
+popup/item_4/id = 4
+popup/item_5/text = "5"
+popup/item_5/id = 5
+popup/item_6/text = "6"
+popup/item_6/id = 6
+popup/item_7/text = "7"
+popup/item_7/id = 7
+popup/item_8/text = "8"
+popup/item_8/id = 8
+popup/item_9/text = "9"
+popup/item_9/id = 9
+script = ExtResource("8_ma6ff")
 
 [node name="ButtonContainer" type="HBoxContainer" parent="PopUpContainer"]
 custom_minimum_size = Vector2(0, 75)

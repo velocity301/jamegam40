@@ -9,6 +9,8 @@ extends VBoxContainer
 var scroll_speed = 50 *  Global.game_speed  # How much to scroll per button press
 var min_handle_y # Minimum Y position for the handle
 var max_handle_y # Maximum Y position for the handle
+var normal_texture = preload("res://assets/user_interfaces/Windows98like_rectangle_unpressed.png")
+
 
 func _ready():
 	# Connect button presses to scrolling
@@ -51,4 +53,5 @@ func _update_handle_position(value = 0):
 	handle.position.y = handle_y
 	if handle_y >= max_handle_y:
 		ok_button.mouse_filter = MOUSE_FILTER_STOP
+		ok_button.texture_normal = normal_texture
 	

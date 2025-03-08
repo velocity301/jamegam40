@@ -12,7 +12,7 @@ func _ready():
 	print(time_remaining)
 	# Connect the buttons to their respective functions
 	$TitleBar/Close.connect("pressed", _on_close_button_pressed)
-	$OKButton.connect("pressed", _on_ok_button_pressed)
+	$PopUpContainer/ButtonContainer/InnerButtonContaianer/OKButton.connect("pressed", _on_ok_button_pressed)
 	
 	start_countdown_timer(time_remaining)
 	
