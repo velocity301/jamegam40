@@ -6,6 +6,7 @@ var saved_position = self.position
 var saved_size: Vector2
 var time_remaining: float
 var countdown_timer: Timer
+@onready var title_bar = $TitleBar/TitleBarText
 #var is_maximized: bool = false
 
 func _ready():
@@ -16,6 +17,8 @@ func _ready():
 	
 	start_countdown_timer(time_remaining)
 	
+func _process(delta: float) -> void:
+	update_title_timer()
 
 func start_countdown_timer(time_remaining):
 	countdown_timer = Timer.new()
@@ -26,12 +29,15 @@ func start_countdown_timer(time_remaining):
 	countdown_timer.connect("timeout", _on_timer_timeout)
 	
 func _on_close_button_pressed():
-	Global.health -= 1 # Subtract health and close the window
+	Global.lives -= 1 # Subtract health and close the window
 	queue_free()
 
 func _on_timer_timeout():
 	Global.lives -= 1
 	queue_free()
+
+func update_title_timer():
+	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "Message Alert!"
 
 func _on_ok_button_pressed():
 	game_completed()

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 500.0
+@export var speed: float = 700.0
 @onready var sprite = $AnimatedSprite2D
 func _process(delta):
 	var direction := Vector2.ZERO
