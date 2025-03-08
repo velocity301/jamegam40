@@ -8,6 +8,7 @@ var saved_position = self.position
 var saved_size: Vector2
 var time_remaining: float
 var countdown_timer: Timer
+@onready var title_bar = $TitleBar/TitleBarText
 #var is_maximized: bool = false
 
 func _ready():
@@ -18,6 +19,9 @@ func _ready():
 	start_countdown_timer(time_remaining)
 	$"PopupVbox/Button Container/OKButton".mouse_filter = MOUSE_FILTER_IGNORE
 
+func _process(delta: float) -> void:
+	update_title_timer()
+
 func start_countdown_timer(time_remaining):
 	countdown_timer = Timer.new()
 	countdown_timer.wait_time = time_remaining  # Set timer to tick every second
@@ -25,6 +29,9 @@ func start_countdown_timer(time_remaining):
 	countdown_timer.autostart = true  # Start the timer automatically
 	add_child(countdown_timer)  # Add the timer as a child node
 	countdown_timer.connect("timeout", _on_timer_timeout)
+
+func update_title_timer():
+	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "Terms of Service"
 	
 func _on_close_button_pressed():
 	Global.lives -= 1 # Subtract health and close the window
