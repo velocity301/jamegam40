@@ -494,7 +494,5 @@ animation = &"walk_up"
 shape = SubResource("CircleShape2D_xq6wo")
 
 [node name="AdSpawner" parent="." instance=ExtResource("3_xq6wo")]
-spawn_area = null
-spawn_interval = null
 
 [node name="Popups" parent="." instance=ExtResource("4_kc8ui")]
