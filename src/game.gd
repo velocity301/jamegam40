@@ -6,5 +6,5 @@ func _process(delta: float) -> void:
 func check_lives():
 	if Global.lives == 0:
 		print("UR DED")
-		get_tree().quit()
+		# get_tree().quit() UNCOMMENT THIS
 		#TODO: create and change scene to game_over.tscn

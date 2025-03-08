@@ -5,7 +5,7 @@ signal collected  # Signal emitted when picked up
 @onready var popups: Control = $/root/Game/Popups
 
 @export var popup_window_scene: PackedScene  # Reference to popup window scene, set in the inspector
-var PopupScene = preload("res://src/user_interfaces/popups/popup_1.tscn")
+var PopupScene = preload("res://src/user_interfaces/popups/popup_2.tscn")
 var countdown_timer: Timer
 var timer_duration = Global.default_popup_time
 
