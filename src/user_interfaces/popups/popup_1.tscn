@@ -1,6 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://bm70iweaewu8a"]
+[gd_scene load_steps=5 format=3 uid="uid://bm70iweaewu8a"]
 
 [ext_resource type="Script" uid="uid://og7watsn2pfh" path="res://src/user_interfaces/popups/popup_1.gd" id="1_csnjw"]
+
+[sub_resource type="Gradient" id="Gradient_csnjw"]
+colors = PackedColorArray(0, 0, 0.290196, 1, 0.0819579, 0.362911, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6xt77"]
+gradient = SubResource("Gradient_csnjw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ylp83"]
+texture = SubResource("GradientTexture2D_6xt77")
 
 [node name="Popup1" type="Panel"]
 custom_minimum_size = Vector2(400, 300)
@@ -9,12 +18,16 @@ offset_bottom = 300.0
 script = ExtResource("1_csnjw")
 
 [node name="TitleBar" type="Panel" parent="."]
-custom_minimum_size = Vector2(400, 20)
+custom_minimum_size = Vector2(396, 20)
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = -1
 anchor_right = 1.0
-offset_bottom = 40.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 39.0
 grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
 
 [node name="Close" type="TextureButton" parent="TitleBar"]
 layout_mode = 1
@@ -22,9 +35,9 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -30.0
-offset_top = 7.0
+offset_top = 6.0
 offset_right = -6.0
-offset_bottom = 31.0
+offset_bottom = 30.0
 grow_horizontal = 0
 
 [node name="OKButton" type="TextureButton" parent="."]
