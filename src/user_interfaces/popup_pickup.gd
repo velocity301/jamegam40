@@ -6,7 +6,6 @@ signal collected  # Signal emitted when picked up
 
 @onready var popups: Control = $/root/Game/Popups
 @onready var tween = get_tree().create_tween()
-@onready var ad_spawner: Node2D = $AdSpawner
 @export var popup_window_scene: PackedScene  # Reference to popup window scene, set in the inspector
 var PopupScene = preload("res://src/user_interfaces/popups/popup_2.tscn")
 var countdown_timer: Timer

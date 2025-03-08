@@ -1,11 +1,16 @@
 extends Panel
 
+@onready var captcha_text: Label = $PopUpContainer/TextContainer/CaptchaNumberContainer/CaptchaText
+@onready var dropdown_button_1: OptionButton = $PopUpContainer/DropdownContainer/DropdownMenu1Container/DropdownButton1
+@onready var dropdown_button_2: OptionButton = $PopUpContainer/DropdownContainer/DropdownMenu2Container/DropdownButton2
+
 var is_dragging = false
 var drag_offset = Vector2()
 var saved_position = self.position
 var saved_size: Vector2
 var time_remaining: float
 var countdown_timer: Timer
+var answer: int = randi_range(10,99)
 #var is_maximized: bool = false
 
 func _ready():
@@ -13,7 +18,8 @@ func _ready():
 	# Connect the buttons to their respective functions
 	$TitleBar/Close.connect("pressed", _on_close_button_pressed)
 	$PopUpContainer/ButtonContainer/InnerButtonContaianer/OKButton.connect("pressed", _on_ok_button_pressed)
-	
+	#var answer: int = randi_range(10,99)
+	captcha_text.text = str(answer)
 	start_countdown_timer(time_remaining)
 	
 
@@ -34,7 +40,14 @@ func _on_timer_timeout():
 	queue_free()
 
 func _on_ok_button_pressed():
-	game_completed()
+	var captcha_digit_1 = str(dropdown_button_1.get_selected_id())
+	var captcha_digit_2 = str(dropdown_button_2.get_selected_id())
+		#print(str(answer) == captcha_digit_1 + captcha_digit_2)
+	if str(answer) == captcha_digit_1 + captcha_digit_2:  
+		game_completed()
+	else:
+		Global.lives -= 1
+		queue_free()
 	
 func game_completed():
 	Global.add_score(1000*Global.game_speed*Global.combo_multiplier)# Close the window when OK is pressed
