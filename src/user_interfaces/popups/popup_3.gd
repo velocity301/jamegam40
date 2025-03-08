@@ -26,7 +26,7 @@ func start_countdown_timer(time_remaining):
 	countdown_timer.connect("timeout", _on_timer_timeout)
 	
 func _on_close_button_pressed():
-	Global.health -= 1 # Subtract health and close the window
+	Global.lives -= 1 # Subtract health and close the window
 	queue_free()
 
 func _on_timer_timeout():
