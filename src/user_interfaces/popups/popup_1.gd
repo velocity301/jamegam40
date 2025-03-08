@@ -52,5 +52,9 @@ func _on_close_button_pressed():
 
 
 func _on_ok_button_pressed():
+	game_completed()
+	
+func game_completed():
 	Global.add_score(1000*Global.game_speed*Global.combo_multiplier)# Close the window when OK is pressed
+	Global.game_speed += 0.05/3
 	queue_free()
