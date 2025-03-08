@@ -4,10 +4,11 @@ extends VBoxContainer
 @onready var scroll_up = $UpArrow
 @onready var scroll_down = $DownArrow
 @onready var handle = $ScrollbarHandle
-
-var scroll_speed = 20  # How much to scroll per button press
-var min_handle_y = 0   # Minimum Y position for the handle
-var max_handle_y = 0   # Maximum Y position for the handle
+@onready var scroll_text_vbox = $"../ScrollTextVbox"
+@onready var ok_button = $"../../Button Container/OKButton"
+var scroll_speed = 50  # How much to scroll per button press
+var min_handle_y # Minimum Y position for the handle
+var max_handle_y # Maximum Y position for the handle
 
 func _ready():
 	# Connect button presses to scrolling
@@ -18,14 +19,14 @@ func _ready():
 	scroll_container.get_v_scroll_bar().value_changed.connect(_update_handle_position)
 
 	# Calculate initial scroll limits
+	await get_tree().process_frame
 	_update_scroll_limits()
 	_update_handle_position()
 
 func _update_scroll_limits():
-	"""Calculate min and max Y positions for the handle based on button positions."""
-	min_handle_y = scroll_down.position.y + scroll_up.size.y  # Below the up button
-	max_handle_y = scroll_up.position.y - handle.size.y   # Above the down button
-
+	min_handle_y = scroll_up.position.y + scroll_up.size.y
+	max_handle_y = scroll_down.position.y - handle.size.y
+	print(max_handle_y)
 func _on_scroll_up():
 	"""Scrolls up when the up button is clicked."""
 	scroll_container.set_v_scroll(scroll_container.get_v_scroll() - scroll_speed)
@@ -38,15 +39,16 @@ func _update_handle_position(value = 0):
 	"""Moves the scrollbar handle based on the ScrollContainer’s scroll position."""
 	var scrollbar = scroll_container.get_v_scroll_bar()
 	var min_scroll = scrollbar.min_value
-	var max_scroll = scrollbar.max_value
-	var scroll_range = max_scroll - min_scroll
+	var max_scroll = scrollbar.max_value - scroll_text_vbox.size.y
 
-	if scroll_range > 0:
-		var scroll_percent = 1.0 - ((scrollbar.value - min_scroll) / scroll_range)
-		handle.position.y = lerp(min_handle_y, max_handle_y, scroll_percent)
+	# Use remap to convert the scrollbar value to the handle's y position
+	var handle_y = remap(scrollbar.value, min_scroll, max_scroll, min_handle_y, max_handle_y)
 
-func _input(event):
-	"""Prevents dragging the scrollbar handle."""
-	if event is InputEventMouseButton and event.pressed:
-		if handle.get_rect().has_point(handle.get_global_mouse_position() - handle.global_position):
-			get_viewport().set_input_as_handled()  # Prevents dragging behavior
+	# Clamp the handle's y position to ensure it stays within the bounds
+	handle_y = clamp(handle_y, min_handle_y, max_handle_y)
+
+	# Update the handle's position
+	handle.position.y = handle_y
+	if handle_y >= max_handle_y:
+		ok_button.mouse_filter = MOUSE_FILTER_STOP
+	

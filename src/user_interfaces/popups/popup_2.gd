@@ -11,16 +11,17 @@ var countdown_timer: Timer
 #var is_maximized: bool = false
 
 func _ready():
-	print(time_remaining)
 	# Connect the buttons to their respective functions
-	# $TitleBar/Close.connect("pressed", _on_close_button_pressed)
+	$TitleBar/Close.connect("pressed", _on_close_button_pressed)
+	$"PopupVbox/Button Container/DeclineButton".connect("pressed", _on_decline_button_pressed)
+	$"PopupVbox/Button Container/OKButton".connect("pressed", _on_ok_button_pressed)
 	# $TitleBar/Maximize.connect("pressed",_on_maximize_button_pressed)
 	# $TitleBar/Minimize.connect("pressed",_on_minimize_button_pressed)
 	# $OKButton.connect("pressed", _on_ok_button_pressed)
 	# $TitleBar.connect("gui_input", _on_title_bar_gui_input)
 	
 	start_countdown_timer(time_remaining)
-	
+	$"PopupVbox/Button Container/OKButton".mouse_filter = MOUSE_FILTER_IGNORE
 
 func start_countdown_timer(time_remaining):
 	countdown_timer = Timer.new()
@@ -31,7 +32,11 @@ func start_countdown_timer(time_remaining):
 	countdown_timer.connect("timeout", _on_timer_timeout)
 	
 func _on_close_button_pressed():
-	Global.health -= 1 # Subtract health and close the window
+	Global.lives -= 1 # Subtract health and close the window
+	queue_free()
+
+func _on_decline_button_pressed():
+	Global.lives -= 1 # Subtract health and close the window
 	queue_free()
 
 #func _on_maximize_button_pressed():

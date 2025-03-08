@@ -2,7 +2,7 @@ extends Node
 
 @export var game_speed_scale: float = 5
 @export var lives: int = 3
-@export var default_popup_time: float = 1500 #seconds REVERT TO 15
+@export var default_popup_time: float = 15
 @export var games_until_speed_increase_default: int = 3
 
 var game_speed: float = 1.0  # Initial game speed multiplier

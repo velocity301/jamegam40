@@ -1,0 +1,203 @@
+[gd_scene load_steps=21 format=3 uid="uid://cq26kppdtykva"]
+
+[ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_amg1k"]
+[ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_wo6ah"]
+[ext_resource type="Script" path="res://src/user_interfaces/popups/popup_2.gd" id="3_ooyk3"]
+[ext_resource type="Texture2D" uid="uid://08qluxnq6yfq" path="res://assets/user_interfaces/Windows98like_Xbutton_unpressed.png" id="4_5kkuw"]
+[ext_resource type="Texture2D" uid="uid://covah3e1rk3u3" path="res://assets/user_interfaces/Windows98like_Scrollbar_background.png" id="4_ld57l"]
+[ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_xwka8"]
+[ext_resource type="Texture2D" uid="uid://b6red1ewumxtk" path="res://assets/user_interfaces/Windows98like_uparrow_unpressed.png" id="6_ld57l"]
+[ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="6_ubenk"]
+[ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="7_ld57l"]
+[ext_resource type="Texture2D" uid="uid://c8v5gk6jp2lqx" path="res://assets/user_interfaces/Windows98like_uparrow_pressed.png" id="7_ooyk3"]
+[ext_resource type="Script" uid="uid://ba1u8sbdh1sef" path="res://src/user_interfaces/popups/scrollbar_container.gd" id="7_ve6t7"]
+[ext_resource type="Texture2D" uid="uid://ud31pac45k8h" path="res://assets/user_interfaces/Windows98like_scrollbar.png" id="8_ve6t7"]
+[ext_resource type="Texture2D" uid="uid://du1ywiwun85ba" path="res://assets/user_interfaces/Windows98like_downarrow_unpressed.png" id="9_42tjt"]
+[ext_resource type="Texture2D" uid="uid://cv2owdsysk7nh" path="res://assets/user_interfaces/Windows98like_downarrow_pressed.png" id="10_3o8cu"]
+
+[sub_resource type="Theme" id="Theme_j7vdm"]
+default_font = ExtResource("1_amg1k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5a837"]
+texture = ExtResource("2_wo6ah")
+
+[sub_resource type="Gradient" id="Gradient_csnjw"]
+colors = PackedColorArray(0, 0, 0.290196, 1, 0.0819579, 0.362911, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6xt77"]
+gradient = SubResource("Gradient_csnjw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ylp83"]
+texture = SubResource("GradientTexture2D_6xt77")
+
+[sub_resource type="Theme" id="Theme_7tlpt"]
+default_font = ExtResource("1_amg1k")
+
+[node name="Popup2" type="Panel"]
+custom_minimum_size = Vector2(400, 300)
+offset_right = 400.0
+offset_bottom = 356.0
+theme = SubResource("Theme_j7vdm")
+theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
+script = ExtResource("3_ooyk3")
+
+[node name="ScrollbarTexture" type="TextureRect" parent="."]
+layout_mode = 2
+offset_left = 362.0
+offset_top = 46.0
+offset_right = 397.0
+offset_bottom = 296.0
+texture = ExtResource("4_ld57l")
+
+[node name="TitleBar" type="Panel" parent="."]
+custom_minimum_size = Vector2(396, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
+
+[node name="TitleBarText" type="RichTextLabel" parent="TitleBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 342.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 28
+text = "Terms of Service"
+vertical_alignment = 1
+
+[node name="Close" type="TextureButton" parent="TitleBar"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -37.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 35.0
+grow_horizontal = 0
+texture_normal = ExtResource("4_5kkuw")
+texture_pressed = ExtResource("5_xwka8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="PopupVbox" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 46.0
+offset_right = 390.0
+offset_bottom = 352.0
+theme_override_constants/separation = 10
+
+[node name="ScrollBoxandBarContainer" type="HBoxContainer" parent="PopupVbox"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="ScrollTextVbox" type="VBoxContainer" parent="PopupVbox/ScrollBoxandBarContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PopupScrollContainer" type="ScrollContainer" parent="PopupVbox/ScrollBoxandBarContainer/ScrollTextVbox"]
+custom_minimum_size = Vector2(345, 250)
+layout_mode = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="ScrollContainerVbox" type="VBoxContainer" parent="PopupVbox/ScrollBoxandBarContainer/ScrollTextVbox/PopupScrollContainer"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="TextVbox" type="VBoxContainer" parent="PopupVbox/ScrollBoxandBarContainer/ScrollTextVbox/PopupScrollContainer/ScrollContainerVbox"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="TOSMargins" type="MarginContainer" parent="PopupVbox/ScrollBoxandBarContainer/ScrollTextVbox/PopupScrollContainer/ScrollContainerVbox/TextVbox"]
+layout_mode = 2
+theme_override_constants/margin_right = 39
+
+[node name="TOS" type="Label" parent="PopupVbox/ScrollBoxandBarContainer/ScrollTextVbox/PopupScrollContainer/ScrollContainerVbox/TextVbox/TOSMargins"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "DISCLAIMER: You must read this entire document before accepting.
+
+TERMS OF SERVICE FOR INDETERMINATE USE
+
+1. ACCEPTANCE OF THE UNKNOWABLE
+By engaging with, considering, or merely existing in the same conceptual space as this document, you unconditionally agree to its undefined and possibly fluctuating terms. If you do not accept these terms, you must immediately stop doing whatever it is you are doing, unless you were already not doing it, in which case, continue as you were. We reserve the right to update, redact, or replace these terms with interpretive dance at any moment.
+
+2. USER RESPONSIBILITIES AND THEORETICAL OBLIGATIONS
+All users, whether intentional or accidental, are expected to maintain an appropriate level of enthusiasm for this agreement. Failure to comply with the expected yet unspoken guidelines may result in the revocation of privileges that you may or may not have had in the first place. Additionally, you agree not to disrupt the natural order of things, unless doing so is both fun and legally ambiguous.
+
+3. OWNERSHIP OF ABSOLUTELY EVERYTHING
+All content, ideas, thoughts, memories, and fleeting daydreams experienced while reading this document are the sole property of the entity that may or may not have drafted it. By agreeing to these terms, you grant us an irrevocable, non-exclusive, metaphysical license to exist within the margins of your subconscious, rent-free, forever. We also reserve the right to transfer these rights to a moderately interested third party, should we ever locate one.
+
+4. LIABILITY AND ABSURD DISCLAIMERS
+Under no circumstances shall we be held responsible for any confusion, existential dread, or spontaneous philosophical crises that may arise from engaging with these terms. Any and all grievances must be filed in triplicate, placed in a bottle, and thrown into the nearest sufficiently poetic body of water. We make no warranties, express or implied, regarding the purpose or utility of this document, as it has neither.
+
+5. TERMINATION AND INESCAPABILITY
+These terms remain in effect indefinitely, even if you stop acknowledging them, delete them, or attempt to unthink them. The only way to free yourself from this agreement is to unknow it entirely, which, as we all know, is impossible. Should any clause of this document be found unenforceable, the remaining sections shall remain in full effect and continue to haunt your legal sensibilities."
+autowrap_mode = 2
+
+[node name="ScrollbarContainer" type="VBoxContainer" parent="PopupVbox/ScrollBoxandBarContainer"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 0
+script = ExtResource("7_ve6t7")
+
+[node name="UpArrow" type="TextureButton" parent="PopupVbox/ScrollBoxandBarContainer/ScrollbarContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 0
+texture_normal = ExtResource("6_ld57l")
+texture_pressed = ExtResource("7_ooyk3")
+stretch_mode = 0
+
+[node name="ScrollbarHandle" type="TextureRect" parent="PopupVbox/ScrollBoxandBarContainer/ScrollbarContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("8_ve6t7")
+
+[node name="DownArrow" type="TextureButton" parent="PopupVbox/ScrollBoxandBarContainer/ScrollbarContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 10
+texture_normal = ExtResource("9_42tjt")
+texture_pressed = ExtResource("10_3o8cu")
+
+[node name="Button Container" type="HBoxContainer" parent="PopupVbox"]
+custom_minimum_size = Vector2(175, 38)
+layout_mode = 2
+alignment = 1
+
+[node name="OKButton" type="TextureButton" parent="PopupVbox/Button Container"]
+custom_minimum_size = Vector2(175, 38)
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("6_ubenk")
+texture_pressed = ExtResource("7_ld57l")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="OKButtonText" type="RichTextLabel" parent="PopupVbox/Button Container/OKButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 172.0
+offset_bottom = 35.0
+mouse_filter = 2
+theme = SubResource("Theme_7tlpt")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_amg1k")
+theme_override_font_sizes/normal_font_size = 24
+text = "Accept"
+horizontal_alignment = 1
+vertical_alignment = 1
