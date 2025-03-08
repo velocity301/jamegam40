@@ -106,6 +106,7 @@ theme_override_constants/separation = 10
 [node name="PopupScrollContainer" type="ScrollContainer" parent="PopupVbox/ScrollBoxandBarContainer/ScrollTextVbox"]
 custom_minimum_size = Vector2(345, 250)
 layout_mode = 2
+mouse_filter = 2
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 
