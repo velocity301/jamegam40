@@ -43,9 +43,9 @@ script = ExtResource("3_ooyk3")
 
 [node name="ScrollbarTexture" type="TextureRect" parent="."]
 layout_mode = 2
-offset_left = 362.0
+offset_left = 359.0
 offset_top = 46.0
-offset_right = 397.0
+offset_right = 394.0
 offset_bottom = 296.0
 texture = ExtResource("4_ld57l")
 
@@ -89,9 +89,9 @@ stretch_mode = 0
 
 [node name="PopupVbox" type="VBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 7.0
 offset_top = 46.0
-offset_right = 390.0
+offset_right = 394.0
 offset_bottom = 352.0
 theme_override_constants/separation = 10
 
