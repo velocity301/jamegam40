@@ -1,6 +1,6 @@
 extends Node
 
-@export var game_speed_scale: float = 5
+@export var game_speed_scale: float = 5 # percent
 @export var lives: int = 3
 @export var default_popup_time: float = 15
 @export var games_until_speed_increase_default: int = 3

@@ -6,7 +6,7 @@ extends VBoxContainer
 @onready var handle = $ScrollbarHandle
 @onready var scroll_text_vbox = $"../ScrollTextVbox"
 @onready var ok_button = $"../../Button Container/OKButton"
-var scroll_speed = 50  # How much to scroll per button press
+var scroll_speed = 50 *  Global.game_speed  # How much to scroll per button press
 var min_handle_y # Minimum Y position for the handle
 var max_handle_y # Maximum Y position for the handle
 

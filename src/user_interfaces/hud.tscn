@@ -42,11 +42,11 @@ scale = Vector2(10, 10)
 [node name="ScoreText" type="Label" parent="HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 8
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 text = "Score: "
 
 [node name="ScoreNumber" type="Label" parent="HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 8
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 text = "0"
