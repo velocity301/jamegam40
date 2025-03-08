@@ -46,6 +46,17 @@ offset_bottom = 39.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
 
+[node name="TitleBarText" type="RichTextLabel" parent="TitleBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 342.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 28
+text = "Message Alert!"
+vertical_alignment = 1
+
 [node name="Close" type="TextureButton" parent="TitleBar"]
 layout_mode = 1
 anchors_preset = 1
@@ -60,16 +71,6 @@ texture_normal = ExtResource("4_p5tj8")
 texture_pressed = ExtResource("5_y4o1w")
 ignore_texture_size = true
 stretch_mode = 0
-
-[node name="RichTextLabel" type="RichTextLabel" parent="TitleBar"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 1.0
-offset_right = 342.0
-offset_bottom = 36.0
-theme_override_font_sizes/normal_font_size = 28
-text = "Message Alert!"
-vertical_alignment = 1
 
 [node name="OKButton" type="TextureButton" parent="."]
 layout_mode = 1
@@ -89,12 +90,13 @@ texture_pressed = ExtResource("7_4qu60")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="OKButton"]
+[node name="OKButtonText" type="RichTextLabel" parent="OKButton"]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 3.0
 offset_right = 172.0
 offset_bottom = 35.0
+mouse_filter = 2
 theme = SubResource("Theme_7tlpt")
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("1_q5p0m")
