@@ -1,0 +1,46 @@
+extends Panel
+
+var is_dragging = false
+var drag_offset = Vector2()
+var saved_position = self.position
+var saved_size: Vector2
+var time_remaining: float
+var countdown_timer: Timer
+#var is_maximized: bool = false
+
+func _ready():
+	print(time_remaining)
+	# Connect the buttons to their respective functions
+	$TitleBar/Close.connect("pressed", _on_close_button_pressed)
+	$OKButton.connect("pressed", _on_ok_button_pressed)
+	
+	start_countdown_timer(time_remaining)
+	
+
+func start_countdown_timer(time_remaining):
+	countdown_timer = Timer.new()
+	countdown_timer.wait_time = time_remaining  # Set timer to tick every second
+	countdown_timer.one_shot = false  # Set it to repeat
+	countdown_timer.autostart = true  # Start the timer automatically
+	add_child(countdown_timer)  # Add the timer as a child node
+	countdown_timer.connect("timeout", _on_timer_timeout)
+	
+func _on_close_button_pressed():
+	Global.health -= 1 # Subtract health and close the window
+	queue_free()
+
+func _on_timer_timeout():
+	Global.lives -= 1
+	queue_free()
+
+func _on_ok_button_pressed():
+	game_completed()
+	
+func game_completed():
+	Global.add_score(1000*Global.game_speed*Global.combo_multiplier)# Close the window when OK is pressed
+	if Global.games_until_speed_increase == 0:
+		Global.increase_game_speed()
+		Global.games_until_speed_increase = Global.games_until_speed_increase_default
+	else:
+		Global.games_until_speed_increase -= 1
+	queue_free()
