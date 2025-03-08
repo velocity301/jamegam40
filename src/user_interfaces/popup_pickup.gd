@@ -1,5 +1,7 @@
 extends Area2D
 
+const POPUP_BASE_PATH = "res://src/user_interfaces/popups/popup_"
+
 signal collected  # Signal emitted when picked up
 
 @onready var popups: Control = $/root/Game/Popups
@@ -24,22 +26,44 @@ func _on_body_entered(body):
 
 func spawn_popup_window(position, time_remaining):
 	var viewport_size = Vector2(1920, 1080)
+	var popup_scene_paths = get_popup_scene_paths()
+	var random_index = randi() % popup_scene_paths.size()
+	var PopupScene = load(popup_scene_paths[random_index])
+	# Instantiate the popup scene
+	var popup_instance = PopupScene.instantiate()
 	
-	# Ensure the popup is at least 400px from the right and 300px from the bottom
-	var max_x = viewport_size.x - 400
-	var max_y = viewport_size.y - 300
+	# Get the size of the popup
+	var popup_size = popup_instance.get_size()  # Ensure the popup scene has a size defined
+
+	# Calculate the maximum position based on the popup size
+	var max_x = viewport_size.x - popup_size.x
+	var max_y = viewport_size.y - popup_size.y
 
 	# Clamp the position so it doesn't go too close to the right/bottom
 	position.x = min(position.x, max_x)
 	position.y = min(position.y, max_y)
+
 	
-	# Instantiate the popup scene
-	var popup_instance = PopupScene.instantiate()
+	
 	popup_instance.time_remaining = time_remaining
 	popup_instance.position = position
 
 	# Add the popup to the UI node
 	popups.add_child(popup_instance)
+
+func get_popup_scene_paths() -> Array:
+	var popup_scene_paths = []
+	var index = 1  # Start with popup_1.tscn
+
+	while true:
+		var popup_path = POPUP_BASE_PATH + str(index) + ".tscn"
+		if ResourceLoader.exists(popup_path):  # Check if the file exists
+			popup_scene_paths.append(popup_path)
+			index += 1
+		else:
+			break  # Stop when no more popup_X.tscn files are found
+
+	return popup_scene_paths
 
 func start_countdown_timer():
 	countdown_timer = Timer.new()
