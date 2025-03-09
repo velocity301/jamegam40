@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpjftqsryfuyc" path="res://src/main_menu/main_menu.tscn" id="2_1otmj"]
 [ext_resource type="FontFile" uid="uid://ssubgdd7nu0c" path="res://assets/user_interfaces/Fonts/Perfect DOS VGA 437.ttf" id="4_11pkx"]
 [ext_resource type="StyleBox" uid="uid://cupf0dhbwu6pn" path="res://assets/game_over/game_over.tres" id="5_3m7pg"]
-[ext_resource type="Script" uid="uid://cacu0dtfeyokf" path="res://src/game_over/exit_button_go.gd" id="6_3m7pg"]
+[ext_resource type="Script" path="res://src/game_over/exit_button_go.gd" id="6_3m7pg"]
 
 [node name="GameOver" type="Node2D"]
 script = ExtResource("1_wbn6y")

@@ -6,9 +6,13 @@ signal pickup_sound  # Signal emitted when picked up
 signal collected
 signal popup_clear
 signal speed_up
+@onready var sprite: Sprite2D = $Sprite2D  # Adjust if necessary
+var flash_timer: Timer
+var is_flashing: bool = false
 @onready var turret: AnimatedSprite2D =  $/root/Game/AdSpawner/Turret
 @onready var popups: Control = $/root/Game/Popups
 @onready var tween = get_tree().create_tween()
+@onready var explosion = preload("res://src/actors/explosion.tscn")
 @export var popup_window_scene: PackedScene  # Reference to popup window scene, set in the inspector
 var PopupScene = preload("res://src/user_interfaces/popups/popup_2.tscn")
 var countdown_timer: Timer
@@ -21,12 +25,39 @@ func _ready():
 	turret.rotation -= deg_to_rad(90)
 	start_countdown_timer()
 	move_to_target(target_position)
+	# Create and configure the flash timer
+	flash_timer = Timer.new()
+	flash_timer.wait_time = 0.1  # Flash every 0.1 seconds
+	flash_timer.one_shot = false  # Repeat
+	flash_timer.connect("timeout", _on_flash_timer_timeout)
+	add_child(flash_timer)
 
 func _process(delta: float) -> void:
 	if countdown_timer.time_left > Global.default_popup_time - 0.6:
 		$CollisionShape2D.disabled = true
 	if countdown_timer.time_left <= Global.default_popup_time - 0.6:
 		$CollisionShape2D.disabled = false
+	if countdown_timer.time_left < 5.0 and !is_flashing:
+		start_flashing()
+
+func start_flashing():
+	if is_flashing:
+		return  # Prevent multiple flashes at the same time
+
+	is_flashing = true
+	flash_timer.start()
+	await get_tree().create_timer(3.0).timeout  # Flash for 3 seconds
+	flash_timer.stop()
+	sprite.modulate = Color.WHITE  # Reset color
+	is_flashing = false
+	
+func _on_flash_timer_timeout():
+	# Toggle between red and white
+	if sprite.modulate == Color.WHITE:
+		sprite.modulate = Color(1, 0, 0)  # Red
+	else:
+		sprite.modulate = Color.WHITE  # Default color
+	
 func _on_body_entered(body):
 	if body.is_in_group("player"):
 		pickup_sound.emit()
@@ -85,8 +116,14 @@ func start_countdown_timer():
 	countdown_timer.autostart = true  # Start the timer automatically
 	add_child(countdown_timer)  # Add the timer as a child node
 	countdown_timer.connect("timeout", _on_timer_timeout)
+
 func _on_timer_timeout():
 	Global.lives -= 1
+	var explosion_instance = explosion.instantiate()
+	explosion_instance.position = self.position  # Set explosion position to current node's position
+	# Add explosion to the same parent to ensure it's visible
+	get_parent().add_child(explosion_instance)
+	queue_free()
 
 func move_to_target(target_position: Vector2):
 	tween.tween_property(self, "position", target_position, 1.0).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)

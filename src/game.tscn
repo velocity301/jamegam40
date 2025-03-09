@@ -8,10 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://7a2vhqt0l7cy" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
 [ext_resource type="PackedScene" uid="uid://bklmiib0cmfpl" path="res://src/user_interfaces/popups/popups.tscn" id="4_kc8ui"]
 [ext_resource type="Texture2D" uid="uid://cdie5rdlmqpgo" path="res://assets/game_scene/character_spritesheet.png" id="4_pk08u"]
-[ext_resource type="Script" path="res://src/mr_malware.gd" id="4_qiocs"]
+[ext_resource type="Script" uid="uid://bk8u0bdbmd4dm" path="res://src/mr_malware.gd" id="4_qiocs"]
 [ext_resource type="Texture2D" uid="uid://r38ntpl6hlci" path="res://assets/game_scene/SpeedUp_Text.png" id="7_uktfx"]
-[ext_resource type="Script" path="res://src/speed_up_texture.gd" id="8_y2hwx"]
-[ext_resource type="Script" path="res://src/sound_bus.gd" id="9_4bcji"]
+[ext_resource type="Script" uid="uid://birmma2u5s1jw" path="res://src/speed_up_texture.gd" id="8_y2hwx"]
+[ext_resource type="Script" uid="uid://cb23vmtq5fm64" path="res://src/sound_bus.gd" id="9_4bcji"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wqvko"]
 texture = ExtResource("2_pk08u")

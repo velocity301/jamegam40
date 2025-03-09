@@ -267,4 +267,4 @@ offset = Vector2(0, 25.565)
 position = Vector2(0, -16)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_6qfsv")
-frame_progress = 0.286162
+frame_progress = 0.835383
