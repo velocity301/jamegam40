@@ -28,8 +28,8 @@ default_font = ExtResource("1_q5p0m")
 
 [node name="Popup1" type="Panel"]
 custom_minimum_size = Vector2(400, 300)
-offset_right = 400.0
-offset_bottom = 300.0
+offset_right = 503.0
+offset_bottom = 311.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
 script = ExtResource("1_csnjw")
@@ -50,11 +50,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
 layout_mode = 0
 offset_left = 4.0
 offset_top = 1.0
-offset_right = 342.0
+offset_right = 401.0
 offset_bottom = 36.0
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 28
-text = "Message Alert!"
+text = "🚨⚠️ CONGRATULATIONS! ⚠️🚨"
 vertical_alignment = 1
 
 [node name="Close" type="TextureButton" parent="TitleBar"]
@@ -80,9 +80,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -87.0
-offset_top = 70.0
+offset_top = 89.0
 offset_right = 88.0
-offset_bottom = 108.0
+offset_bottom = 127.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("6_ubwko")
@@ -101,6 +101,28 @@ theme = SubResource("Theme_7tlpt")
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("1_q5p0m")
 theme_override_font_sizes/normal_font_size = 24
-text = "Cancel"
+text = "Claim"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 51.0
+offset_right = 490.0
+offset_bottom = 214.0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(478, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 17
+text = "YOU'VE WON A FREE PRIZE! 
+Click below to claim your 💰 $500 shopping spree 
+THIS OFFER EXPIRES SOON!
+
+🔒 100% SAFE & VERIFIED
+
+⬇️⬇️⬇️ CLICK BELOW TO CLAIM NOW! ⬇️⬇️⬇️"
+horizontal_alignment = 1
+autowrap_mode = 2
