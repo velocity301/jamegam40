@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="2_wrmdx"]
 [ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="3_b2bbe"]
 [ext_resource type="Script" uid="uid://b8i4ff8kf6o83" path="res://src/main_menu/start_button.gd" id="3_i261q"]
-[ext_resource type="Script" uid="uid://dhpom8yxljtga" path="res://src/main_menu/audio_stream_player.gd" id="4_no1ax"]
+[ext_resource type="Script" path="res://src/main_menu/audio_stream_player.gd" id="4_no1ax"]
 [ext_resource type="Script" uid="uid://bdabit3gox17d" path="res://src/main_menu/exit_button.gd" id="4_pwul8"]
 [ext_resource type="Script" uid="uid://gutw0wel6myu" path="res://src/main_menu/credits_button.gd" id="5_bk001"]
 [ext_resource type="Texture2D" uid="uid://cufdmwh8xa27x" path="res://assets/game_scene/MadScientist_character.png" id="7_b2bbe"]
@@ -72,10 +72,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 541.0
-offset_top = 334.0
-offset_right = 944.0
-offset_bottom = 524.0
+offset_left = 483.0
+offset_top = 174.0
+offset_right = 945.0
+offset_bottom = 538.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16
@@ -91,14 +91,65 @@ script = ExtResource("3_i261q")
 
 [node name="StartLabel" type="Label" parent="VBoxContainer/StartButton"]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 5.0
-offset_right = 398.0
-offset_bottom = 80.0
+offset_left = 33.0
+offset_top = 7.0
+offset_right = 426.0
+offset_bottom = 82.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("SystemFont_axgno")
 theme_override_font_sizes/font_size = 50
 text = "Start Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InsButtContainer" type="VBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(80, 79)
+layout_mode = 2
+
+[node name="InsButton" type="TextureButton" parent="VBoxContainer/InsButtContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("2_wrmdx")
+texture_pressed = ExtResource("3_b2bbe")
+stretch_mode = 0
+
+[node name="InsLabel" type="Label" parent="VBoxContainer/InsButtContainer/InsButton"]
+layout_mode = 0
+offset_left = 101.5
+offset_top = 6.0
+offset_right = 358.5
+offset_bottom = 81.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_axgno")
+theme_override_font_sizes/font_size = 50
+text = "Instructions"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CredButContainer" type="VBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(280, 79)
+layout_mode = 2
+
+[node name="CreditsButton" type="TextureButton" parent="VBoxContainer/CredButContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("2_wrmdx")
+texture_pressed = ExtResource("3_b2bbe")
+stretch_mode = 0
+script = ExtResource("5_bk001")
+
+[node name="CreditsLabel" type="Label" parent="VBoxContainer/CredButContainer/CreditsButton"]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 3.0
+offset_right = 308.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_axgno")
+theme_override_font_sizes/font_size = 50
+text = "Credits"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -113,10 +164,10 @@ script = ExtResource("4_pwul8")
 
 [node name="ExitLabel" type="Label" parent="VBoxContainer/ExitButton"]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 5.0
-offset_right = 398.0
-offset_bottom = 80.0
+offset_left = 36.0
+offset_top = 6.0
+offset_right = 429.0
+offset_bottom = 81.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("SystemFont_axgno")
 theme_override_font_sizes/font_size = 50
@@ -129,41 +180,15 @@ script = ExtResource("4_no1ax")
 
 [node name="BackgroundCornerCover" type="ColorRect" parent="."]
 layout_mode = 0
-offset_left = 1233.0
-offset_top = 783.0
-offset_right = 1915.0
-offset_bottom = 1081.0
+offset_left = 1237.0
+offset_top = 774.0
+offset_right = 1919.0
+offset_bottom = 1072.0
 mouse_filter = 2
 color = Color(0, 0.141176, 1, 1)
 
 [node name="ScientistSprite" type="AnimatedSprite2D" parent="."]
-position = Vector2(1705, 853)
+position = Vector2(1672, 691)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_axgno")
 script = ExtResource("8_axgno")
-
-[node name="CreditsButton" type="TextureButton" parent="."]
-z_index = 1
-layout_mode = 2
-offset_left = 16.0
-offset_top = 994.0
-offset_right = 195.0
-offset_bottom = 1065.0
-size_flags_vertical = 3
-texture_normal = ExtResource("2_wrmdx")
-texture_pressed = ExtResource("3_b2bbe")
-stretch_mode = 0
-script = ExtResource("5_bk001")
-
-[node name="CreditsLabel" type="Label" parent="CreditsButton"]
-layout_mode = 0
-offset_left = 5.0
-offset_top = 5.0
-offset_right = 398.0
-offset_bottom = 80.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = SubResource("SystemFont_axgno")
-theme_override_font_sizes/font_size = 50
-text = "Credits"
-horizontal_alignment = 1
-vertical_alignment = 1

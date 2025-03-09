@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://cno5qmq3dwv4j"]
+
+[ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="1_0p4li"]
+[ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="2_w4msl"]
+[ext_resource type="Script" uid="uid://brbpqs66i0i5v" path="res://src/credits/main_menu_button.gd" id="3_mrued"]
+
+[sub_resource type="SystemFont" id="SystemFont_epgp7"]
+font_names = PackedStringArray("Microsoft Sans Serif")
+subpixel_positioning = 0
+keep_rounding_remainders = false
+oversampling = 0.3
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0.141176, 1, 1)
+
+[node name="Label" type="Label" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -173.5
+offset_top = -76.5
+offset_right = 173.5
+offset_bottom = 76.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Lead Programmer/Game Designer: Zain Ali
+UI Coding/Ui Direction: Milan Thakkar
+Art and Style Assets: Brandon Hawk
+Lead Game Designer/Writer/Voice: Kuba Pich
+Music: Filip Koperwas
+Additional Graphic Design: Sammy Worrin"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 541.0
+offset_top = 437.0
+offset_right = 944.0
+offset_bottom = 524.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="MainMenuButton" type="TextureButton" parent="ColorRect/VBoxContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("1_0p4li")
+texture_pressed = ExtResource("2_w4msl")
+stretch_mode = 0
+script = ExtResource("3_mrued")
+
+[node name="MainMenuLabel" type="Label" parent="ColorRect/VBoxContainer/MainMenuButton"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 398.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_epgp7")
+theme_override_font_sizes/font_size = 50
+text = "Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
