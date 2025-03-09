@@ -29,7 +29,7 @@ default_font = ExtResource("1_7hku0")
 
 [node name="Instructions" type="Panel"]
 offset_right = 347.0
-offset_bottom = 360.0
+offset_bottom = 383.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
 script = ExtResource("3_uje55")
@@ -118,15 +118,16 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 17
 text = "Mr. Malware is out of control! He's unleashed his Malware Cannon XT-Ω Ultra 9999999™, a chaotic digital weapon capable of corrupting everything in its path. With every blast, your system is on the brink of total meltdown! Collect and Delete as many ads 
-
-
 as you can before you're overwhelmed!
+
+In short ->
+Collect these!!!! ->
 
 Move your character with WASD
 Complete Popups with your Mouse!"
 autowrap_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(173, 225.5)
+position = Vector2(166, 275)
 scale = Vector2(1.5625, 1.40625)
 texture = ExtResource("8_v1v4d")
