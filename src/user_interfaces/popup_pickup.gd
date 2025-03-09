@@ -15,6 +15,8 @@ var timer_duration = Global.default_popup_time
 func _ready():
 	connect("body_entered", _on_body_entered)
 	var target_position = Vector2(randf_range(0, 1900)-957, randf_range(168, 1060)-61)
+	turret.look_at(target_position+Vector2(957, 61))
+	turret.rotation -= deg_to_rad(90)
 	start_countdown_timer()
 	move_to_target(target_position)
 

@@ -1,7 +1,8 @@
-[gd_scene load_steps=16 format=3 uid="uid://7a2vhqt0l7cy"]
+[gd_scene load_steps=21 format=3 uid="uid://7a2vhqt0l7cy"]
 
 [ext_resource type="PackedScene" uid="uid://b4gsq3kjmybuk" path="res://src/actors/popup_pickup.tscn" id="1_bwita"]
 [ext_resource type="Texture2D" uid="uid://bdl3u3dxu2akc" path="res://assets/game_scene/Turret_SpriteSheet.png" id="2_n2plu"]
+[ext_resource type="Texture2D" uid="uid://cufdmwh8xa27x" path="res://assets/game_scene/MadScientist_character.png" id="3_ra7w6"]
 
 [sub_resource type="GDScript" id="GDScript_k85bu"]
 script/source = "extends Node2D
@@ -30,9 +31,11 @@ script/source = "extends Node2D
 	\"res://assets/game_scene/sounds/turretfire/boom15.wav\",
 ]
 @onready var timer: Timer
+@onready var scientist_sprite: AnimatedSprite2D = $ScientistSprite
 
 
 func _ready():
+	scientist_sprite.play()
 	timer = Timer.new()
 	timer.wait_time = spawn_interval
 	timer.autostart = true
@@ -45,7 +48,9 @@ func _process(delta: float) -> void:
 
 
 func spawn_popup_pickup():
+	scientist_sprite.speed_scale = Global.game_speed
 	play_turret_sound()
+	turret.stop()
 	turret.play(\"Fire\")
 	if popup_pickup_scene:
 		var popup_pickup = popup_pickup_scene.instantiate()
@@ -213,15 +218,50 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfw2u"]
+atlas = ExtResource("3_ra7w6")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcgge"]
+atlas = ExtResource("3_ra7w6")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ujc7"]
+atlas = ExtResource("3_ra7w6")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6qfsv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfw2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcgge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ujc7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="AdSpawner" type="Node2D"]
 script = SubResource("GDScript_k85bu")
 popup_pickup_scene = ExtResource("1_bwita")
 popup_window_scene = SubResource("PackedScene_v1f8m")
 
 [node name="Turret" type="AnimatedSprite2D" parent="."]
-position = Vector2(1, 55)
 scale = Vector2(2.2, 2.2)
 sprite_frames = SubResource("SpriteFrames_ra7w6")
 animation = &"Idle"
+offset = Vector2(0, 25.565)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="."]
+
+[node name="ScientistSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_6qfsv")
+frame_progress = 0.691643
