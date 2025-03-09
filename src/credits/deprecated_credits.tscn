@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://cno5qmq3dwv4j"]
 
-[ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="1_0p4li"]
-[ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="2_w4msl"]
-[ext_resource type="Script" uid="uid://brbpqs66i0i5v" path="res://src/credits/main_menu_button.gd" id="3_mrued"]
+[ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="1_n1ov5"]
+[ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="2_iloeh"]
+[ext_resource type="Script" uid="uid://brbpqs66i0i5v" path="res://src/credits/main_menu_button.gd" id="3_vv1vo"]
 
 [sub_resource type="SystemFont" id="SystemFont_epgp7"]
 font_names = PackedStringArray("Microsoft Sans Serif")
@@ -34,7 +34,7 @@ offset_bottom = 76.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Lead Programmer/Game Designer: Zain Ali
-UI Coding/Ui Direction: Milan Thakkar
+UI Coding/UI Direction: Milan Thakkar
 Art and Style Assets: Brandon Hawk
 Lead Game Designer/Writer/Voice: Kuba Pich
 Music: Filip Koperwas
@@ -59,10 +59,10 @@ theme_override_constants/separation = 16
 z_index = 1
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("1_0p4li")
-texture_pressed = ExtResource("2_w4msl")
+texture_normal = ExtResource("1_n1ov5")
+texture_pressed = ExtResource("2_iloeh")
 stretch_mode = 0
-script = ExtResource("3_mrued")
+script = ExtResource("3_vv1vo")
 
 [node name="MainMenuLabel" type="Label" parent="ColorRect/VBoxContainer/MainMenuButton"]
 layout_mode = 0

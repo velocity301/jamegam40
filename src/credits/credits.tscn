@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_efko8"]
 [ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_q0wwp"]
-[ext_resource type="Script" uid="uid://og7watsn2pfh" path="res://src/user_interfaces/popups/popup_1.gd" id="3_q557y"]
+[ext_resource type="Script" uid="uid://dx7l3ea742nrl" path="res://src/credits/credits.gd" id="3_t426q"]
 [ext_resource type="Texture2D" uid="uid://08qluxnq6yfq" path="res://assets/user_interfaces/Windows98like_Xbutton_unpressed.png" id="4_rhnm1"]
 [ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_mp81n"]
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="6_egopv"]
@@ -26,16 +26,14 @@ texture = SubResource("GradientTexture2D_6xt77")
 [sub_resource type="Theme" id="Theme_7tlpt"]
 default_font = ExtResource("1_efko8")
 
-[node name="Popup1" type="Panel"]
-custom_minimum_size = Vector2(400, 300)
-offset_right = 531.0
-offset_bottom = 311.0
+[node name="Credits" type="Panel"]
+offset_right = 347.0
+offset_bottom = 220.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
-script = ExtResource("3_q557y")
+script = ExtResource("3_t426q")
 
 [node name="TitleBar" type="Panel" parent="."]
-custom_minimum_size = Vector2(396, 20)
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -50,12 +48,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
 layout_mode = 0
 offset_left = 4.0
 offset_top = 1.0
-offset_right = 525.0
+offset_right = 299.0
 offset_bottom = 36.0
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 28
-text = "🚨⚠️ CONGRATULATIONS! ⚠️🚨"
-horizontal_alignment = 1
+text = "Credits"
 vertical_alignment = 1
 
 [node name="Close" type="TextureButton" parent="TitleBar"]
@@ -74,6 +71,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="OKButton" type="TextureButton" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -108,22 +106,20 @@ vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 12.0
+offset_left = 14.0
 offset_top = 51.0
-offset_right = 519.0
-offset_bottom = 226.0
+offset_right = 332.0
+offset_bottom = 212.0
 
 [node name="Label" type="Label" parent="VBoxContainer"]
-custom_minimum_size = Vector2(478, 0)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 17
-text = "YOU'VE WON A FREE PRIZE! 
-Click below to claim your 💰 $500 shopping spree 
-THIS OFFER EXPIRES SOON!
-
-🔒 100% SAFE & VERIFIED
-
-⬇️⬇️⬇️ CLICK BELOW TO CLAIM NOW! ⬇️⬇️⬇️"
-horizontal_alignment = 1
+text = "Lead Programmer/Game Designer: Zain Ali
+UI Coding/UI Direction: Milan Thakkar
+Art and Style Assets: Brandon Hawk
+Lead Game Designer/Writer/Voice: Kuba Pich
+Music: Filip Koperwas
+Additional Graphic Design: Sammy Worrin"
 autowrap_mode = 2

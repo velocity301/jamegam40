@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dpjftqsryfuyc"]
+[gd_scene load_steps=17 format=3 uid="uid://dpjftqsryfuyc"]
 
 [ext_resource type="Texture2D" uid="uid://m5xafttff4le" path="res://assets/main_menu/main_menu_background.png" id="1_o7ot1"]
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="2_wrmdx"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b8i4ff8kf6o83" path="res://src/main_menu/start_button.gd" id="3_i261q"]
 [ext_resource type="Script" path="res://src/main_menu/audio_stream_player.gd" id="4_no1ax"]
 [ext_resource type="Script" uid="uid://bdabit3gox17d" path="res://src/main_menu/exit_button.gd" id="4_pwul8"]
+[ext_resource type="Script" uid="uid://cbeqj6keqxglm" path="res://src/main_menu/ins_button.gd" id="5_bh353"]
 [ext_resource type="Script" uid="uid://gutw0wel6myu" path="res://src/main_menu/credits_button.gd" id="5_bk001"]
 [ext_resource type="Texture2D" uid="uid://cufdmwh8xa27x" path="res://assets/game_scene/MadScientist_character.png" id="7_b2bbe"]
 [ext_resource type="Script" uid="uid://1gwpfpdiy5vt" path="res://src/main_menu/scientist_sprite.gd" id="8_axgno"]
@@ -113,6 +114,7 @@ size_flags_vertical = 3
 texture_normal = ExtResource("2_wrmdx")
 texture_pressed = ExtResource("3_b2bbe")
 stretch_mode = 0
+script = ExtResource("5_bh353")
 
 [node name="InsLabel" type="Label" parent="VBoxContainer/InsButtContainer/InsButton"]
 layout_mode = 0
