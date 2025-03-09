@@ -14,7 +14,7 @@ func _on_ins_button_pressed():
 	
 	# If it doesn't exist, create a new one
 	ins_node = ins_scene.instantiate()
-	ins_node.position = Vector2(942, 724)
+	ins_node.position = Vector2(942, 524)
 	get_tree().current_scene.add_child(ins_node)
 
 	# Ensure credits_node is updated properly

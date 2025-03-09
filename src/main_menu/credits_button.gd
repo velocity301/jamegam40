@@ -14,7 +14,7 @@ func _on_credits_button_pressed():
 	
 	# If it doesn't exist, create a new one
 	credits_node = credits_scene.instantiate()
-	credits_node.position = Vector2(642, 624)
+	credits_node.position = Vector2(642, 724)
 	get_tree().current_scene.add_child(credits_node)
 
 	# Ensure credits_node is updated properly
