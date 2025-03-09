@@ -37,7 +37,7 @@ func _on_timer_timeout():
 	queue_free()
 
 func update_title_timer():
-	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "Message Alert!"
+	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "🚨⚠️ CONGRATULATIONS! ⚠️🚨"
 
 func _on_ok_button_pressed():
 	game_completed()

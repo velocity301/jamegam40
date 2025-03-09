@@ -28,7 +28,7 @@ default_font = ExtResource("1_q5p0m")
 
 [node name="Popup1" type="Panel"]
 custom_minimum_size = Vector2(400, 300)
-offset_right = 503.0
+offset_right = 531.0
 offset_bottom = 311.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
@@ -50,14 +50,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
 layout_mode = 0
 offset_left = 4.0
 offset_top = 1.0
-offset_right = 401.0
+offset_right = 525.0
 offset_bottom = 36.0
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 28
 text = "🚨⚠️ CONGRATULATIONS! ⚠️🚨"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Close" type="TextureButton" parent="TitleBar"]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -109,8 +111,8 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 12.0
 offset_top = 51.0
-offset_right = 490.0
-offset_bottom = 214.0
+offset_right = 519.0
+offset_bottom = 226.0
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 custom_minimum_size = Vector2(478, 0)
