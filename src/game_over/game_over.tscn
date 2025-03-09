@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpjftqsryfuyc" path="res://src/main_menu/main_menu.tscn" id="2_1otmj"]
 [ext_resource type="FontFile" uid="uid://ssubgdd7nu0c" path="res://assets/user_interfaces/Fonts/Perfect DOS VGA 437.ttf" id="4_11pkx"]
 [ext_resource type="StyleBox" uid="uid://cupf0dhbwu6pn" path="res://assets/game_over/game_over.tres" id="5_3m7pg"]
-[ext_resource type="Script" path="res://src/game_over/exit_button_go.gd" id="6_3m7pg"]
+[ext_resource type="Script" uid="uid://cacu0dtfeyokf" path="res://src/game_over/exit_button_go.gd" id="6_3m7pg"]
 
 [node name="GameOver" type="Node2D"]
 script = ExtResource("1_wbn6y")
@@ -46,6 +46,15 @@ offset_left = 1352.0
 offset_top = 803.0
 offset_right = 1392.0
 offset_bottom = 846.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_11pkx")
+theme_override_font_sizes/font_size = 42
+
+[node name="Countdown" type="Label" parent="."]
+offset_left = 1146.0
+offset_top = 564.0
+offset_right = 1186.0
+offset_bottom = 607.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("4_11pkx")
 theme_override_font_sizes/font_size = 42
