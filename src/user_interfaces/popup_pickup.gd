@@ -70,7 +70,7 @@ func get_popup_scene_paths() -> Array:
 
 func start_countdown_timer():
 	countdown_timer = Timer.new()
-	countdown_timer.wait_time = Global.default_popup_time / Global.game_speed  # Set timer to start at a time proportional to the gamespeed increase
+	countdown_timer.wait_time = Global.default_popup_time # Set timer to start at a time proportional to the gamespeed increase
 	countdown_timer.one_shot = false  # Set it to repeat
 	countdown_timer.autostart = true  # Start the timer automatically
 	add_child(countdown_timer)  # Add the timer as a child node
