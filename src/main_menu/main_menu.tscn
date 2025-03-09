@@ -1,15 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://dpjftqsryfuyc"]
+[gd_scene load_steps=6 format=3 uid="uid://dpjftqsryfuyc"]
 
 [ext_resource type="Texture2D" uid="uid://m5xafttff4le" path="res://assets/main_menu/main_menu_background.png" id="1_o7ot1"]
-[ext_resource type="Texture2D" uid="uid://c4fwr2ydgk7ap" path="res://assets/main_menu/game_title.png" id="2_g8ye4"]
 [ext_resource type="Script" uid="uid://b8i4ff8kf6o83" path="res://src/main_menu/start_button.gd" id="3_i261q"]
 [ext_resource type="Script" uid="uid://bdabit3gox17d" path="res://src/main_menu/exit_button.gd" id="4_pwul8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ri33q"]
 texture = ExtResource("1_o7ot1")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stau6"]
-texture = ExtResource("2_g8ye4")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jg02y"]
 bg_color = Color(1, 1, 1, 1)
@@ -37,19 +33,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ri33q")
 
-[node name="GameTitle" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 266.0
-offset_top = -120.0
-offset_right = -178.0
-offset_bottom = -522.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_stau6")
-
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
@@ -57,10 +40,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -255.5
-offset_top = 111.0
-offset_right = 255.5
-offset_bottom = 391.0
+offset_left = 541.0
+offset_top = 334.0
+offset_right = 944.0
+offset_bottom = 524.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16

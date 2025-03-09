@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://d1tvrd8ci0vkm"]
+[gd_scene load_steps=16 format=3 uid="uid://7a2vhqt0l7cy"]
 
 [ext_resource type="PackedScene" uid="uid://b4gsq3kjmybuk" path="res://src/actors/popup_pickup.tscn" id="1_bwita"]
+[ext_resource type="Texture2D" uid="uid://bdl3u3dxu2akc" path="res://assets/game_scene/Turret_SpriteSheet.png" id="2_n2plu"]
 
 [sub_resource type="GDScript" id="GDScript_k85bu"]
 script/source = "extends Node2D
@@ -8,21 +9,49 @@ script/source = "extends Node2D
 @export var popup_pickup_scene: PackedScene
 @export var popup_window_scene: PackedScene  # Assign this in the editor
 @export var spawn_area: Vector2 = Vector2(1920, 1080)
-@export var spawn_interval: float = 2.0  
+@export var spawn_interval: float = 2.0 / Global.game_speed 
+@export var turret_sound_folder: String = \"res://assets/game_scene/sounds/turretfire/\"
+@onready var turret: AnimatedSprite2D = $Turret
+@onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer
+@export var sound_files: Array = [
+	\"res://assets/game_scene/sounds/turretfire/boom1.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom2.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom3.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom5.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom6.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom7.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom8.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom9.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom10.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom11.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom12.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom13.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom14.wav\",
+	\"res://assets/game_scene/sounds/turretfire/boom15.wav\",
+]
+@onready var timer: Timer
+
 
 func _ready():
-	var timer = Timer.new()
+	timer = Timer.new()
 	timer.wait_time = spawn_interval
 	timer.autostart = true
 	timer.one_shot = false
 	timer.timeout.connect(spawn_popup_pickup)
-	add_child(timer)  
-	spawn_popup_pickup()
+	add_child(timer)
+	
+func _process(delta: float) -> void:
+	timer.wait_time = spawn_interval / Global.game_speed
+
 
 func spawn_popup_pickup():
+	play_turret_sound()
+	turret.play(\"Fire\")
 	if popup_pickup_scene:
 		var popup_pickup = popup_pickup_scene.instantiate()
-		popup_pickup.position = Vector2(randf_range(0, spawn_area.x), randf_range(0, spawn_area.y))
+		popup_pickup.position = turret.position
+		
+		#popup_pickup.position = Vector2(randf_range(0, 1900), randf_range(168, 1060))
 		
 		# Assign popup window scene
 		popup_pickup.popup_window_scene = popup_window_scene
@@ -32,6 +61,20 @@ func spawn_popup_pickup():
 			popup_pickup.collected.connect(player.add_score)
 
 		add_child(popup_pickup)
+
+func _on_animation_finished(anim_name: String):
+	if anim_name == \"Fire\":
+		turret.play(\"Idle\")  # Switch to Idle animation after Fire is done
+
+func play_turret_sound():
+	if sound_files.size() > 0:
+		# Select a random sound from the list
+		var random_index = randi() % sound_files.size()
+		var random_sound_path = sound_files[random_index]  # Get the random sound path
+
+		var sound = load(random_sound_path)  # Load the sound
+		audio_player.stream = sound  # Set the audio stream to the selected sound
+		audio_player.play()  # Play the sound
 "
 
 [sub_resource type="GDScript" id="GDScript_huca6"]
@@ -61,7 +104,124 @@ _bundled = {
 "version": 3
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7soy"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(0, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lslma"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(63, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv437"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(126, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fytc"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(189, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra4no"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(252, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcy6g"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(315, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i0me"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(378, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gais"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(441, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4j03v"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(504, 0, 63, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ra7w6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lslma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv437")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fytc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ra4no")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcy6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i0me")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gais")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4j03v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}],
+"loop": true,
+"name": &"Fire",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
 [node name="AdSpawner" type="Node2D"]
 script = SubResource("GDScript_k85bu")
 popup_pickup_scene = ExtResource("1_bwita")
 popup_window_scene = SubResource("PackedScene_v1f8m")
+
+[node name="Turret" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 55)
+scale = Vector2(2.2, 2.2)
+sprite_frames = SubResource("SpriteFrames_ra7w6")
+animation = &"Idle"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="."]

@@ -106,6 +106,7 @@ theme_override_constants/separation = 10
 [node name="PopupScrollContainer" type="ScrollContainer" parent="PopupVbox/ScrollBoxandBarContainer/ScrollTextVbox"]
 custom_minimum_size = Vector2(345, 250)
 layout_mode = 2
+mouse_filter = 2
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 
@@ -126,24 +127,13 @@ custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 18
-text = "DISCLAIMER: You must read this entire document before accepting.
+text = "Please read these Terms carefully before using this website. By using this website (the \"Website\"), the user (\"You\") has accepted these Terms of Use. If You do not accept these Terms of Use, do not use the Website. By using this Website, you represent that you are of legal age to form a binding contract with Mr Malware.
 
-TERMS OF SERVICE FOR INDETERMINATE USE
+In all perpetuity you have decided to sign away your life rights, money rights, housing rights, and complaining rights to Mr Malware, he now owns everything you own. That's right everything. Everything single thing. Your Wife? Mr Malware's. Your Dog? Mr Malware's Crazy right? Any debt you have? Signed over to him. That ones an oversight on his part. I cant believe you're clicking okay to this but hey that's your own move, anyway i know this is a micro game and you only have 15 seconds so I'm not too worried about you even reading this part.
 
-1. ACCEPTANCE OF THE UNKNOWABLE
-By engaging with, considering, or merely existing in the same conceptual space as this document, you unconditionally agree to its undefined and possibly fluctuating terms. If you do not accept these terms, you must immediately stop doing whatever it is you are doing, unless you were already not doing it, in which case, continue as you were. We reserve the right to update, redact, or replace these terms with interpretive dance at any moment.
+By clicking the okay button you agree not to sue Mr Malware no matter what even if he steals your wallet. That's Mr Malwares Wallet now, A Malwallet if you will. 
 
-2. USER RESPONSIBILITIES AND THEORETICAL OBLIGATIONS
-All users, whether intentional or accidental, are expected to maintain an appropriate level of enthusiasm for this agreement. Failure to comply with the expected yet unspoken guidelines may result in the revocation of privileges that you may or may not have had in the first place. Additionally, you agree not to disrupt the natural order of things, unless doing so is both fun and legally ambiguous.
-
-3. OWNERSHIP OF ABSOLUTELY EVERYTHING
-All content, ideas, thoughts, memories, and fleeting daydreams experienced while reading this document are the sole property of the entity that may or may not have drafted it. By agreeing to these terms, you grant us an irrevocable, non-exclusive, metaphysical license to exist within the margins of your subconscious, rent-free, forever. We also reserve the right to transfer these rights to a moderately interested third party, should we ever locate one.
-
-4. LIABILITY AND ABSURD DISCLAIMERS
-Under no circumstances shall we be held responsible for any confusion, existential dread, or spontaneous philosophical crises that may arise from engaging with these terms. Any and all grievances must be filed in triplicate, placed in a bottle, and thrown into the nearest sufficiently poetic body of water. We make no warranties, express or implied, regarding the purpose or utility of this document, as it has neither.
-
-5. TERMINATION AND INESCAPABILITY
-These terms remain in effect indefinitely, even if you stop acknowledging them, delete them, or attempt to unthink them. The only way to free yourself from this agreement is to unknow it entirely, which, as we all know, is impossible. Should any clause of this document be found unenforceable, the remaining sections shall remain in full effect and continue to haunt your legal sensibilities."
+Click Accept to accept the terms and conditions."
 autowrap_mode = 2
 
 [node name="ScrollbarContainer" type="VBoxContainer" parent="PopupVbox/ScrollBoxandBarContainer"]
@@ -181,7 +171,7 @@ custom_minimum_size = Vector2(175, 38)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
-texture_normal = ExtResource("6_ubenk")
+texture_normal = ExtResource("7_ld57l")
 texture_pressed = ExtResource("7_ld57l")
 ignore_texture_size = true
 stretch_mode = 0
@@ -194,7 +184,7 @@ offset_right = 172.0
 offset_bottom = 35.0
 mouse_filter = 2
 theme = SubResource("Theme_7tlpt")
-theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/default_color = Color(0.645014, 0.733884, 0.77125, 1)
 theme_override_fonts/normal_font = ExtResource("1_amg1k")
 theme_override_font_sizes/normal_font_size = 24
 text = "Accept"

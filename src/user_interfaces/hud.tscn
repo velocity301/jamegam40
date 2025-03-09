@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpg0uk75jq6nm"]
+
+[ext_resource type="Script" uid="uid://c38qknllq4yng" path="res://src/user_interfaces/hud.gd" id="1_2a53q"]
+[ext_resource type="Texture2D" uid="uid://dknb8sbog48vb" path="res://assets/game_scene/Full_Heart.png" id="2_yak3n"]
+
+[node name="HUD" type="Control"]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_2a53q")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 42.0
+offset_bottom = 11.0
+scale = Vector2(10, 10)
+
+[node name="Heart1" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_yak3n")
+
+[node name="Heart2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_yak3n")
+
+[node name="Heart3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_yak3n")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 855.0
+offset_top = -21.0
+offset_right = 897.0
+offset_bottom = -7.0
+grow_horizontal = 0
+scale = Vector2(10, 10)
+theme_override_constants/separation = 0
+
+[node name="ScoreNumber" type="Label" parent="HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 10
+text = "0"

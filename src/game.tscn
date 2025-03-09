@@ -1,9 +1,11 @@
-[gd_scene load_steps=24 format=4 uid="uid://bcjw3akkhpobs"]
+[gd_scene load_steps=26 format=4 uid="uid://bcjw3akkhpobs"]
 
 [ext_resource type="Script" uid="uid://ckjulxc8ecig2" path="res://src/player.gd" id="1_7uq6d"]
 [ext_resource type="Script" uid="uid://dcnkki4yh7lcs" path="res://src/game.gd" id="1_bs6l1"]
+[ext_resource type="Script" uid="uid://xq8eiej0abtf" path="res://src/Global.gd" id="2_cdx1q"]
 [ext_resource type="Texture2D" uid="uid://b6thhcarsefa1" path="res://assets/game_scene/scifitiles-sheet.png" id="2_pk08u"]
-[ext_resource type="PackedScene" uid="uid://d1tvrd8ci0vkm" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
+[ext_resource type="PackedScene" uid="uid://cpg0uk75jq6nm" path="res://src/user_interfaces/hud.tscn" id="2_wqvko"]
+[ext_resource type="PackedScene" uid="uid://7a2vhqt0l7cy" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
 [ext_resource type="PackedScene" uid="uid://bklmiib0cmfpl" path="res://src/user_interfaces/popups/popups.tscn" id="4_kc8ui"]
 [ext_resource type="Texture2D" uid="uid://cdie5rdlmqpgo" path="res://assets/game_scene/character_spritesheet.png" id="4_pk08u"]
 
@@ -459,10 +461,19 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xq6wo"]
-radius = 25.0
+radius = 47.0956
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_bs6l1")
+
+[node name="Global" type="Node2D" parent="."]
+script = ExtResource("2_cdx1q")
+
+[node name="HUD" parent="." instance=ExtResource("2_wqvko")]
+offset_left = 329.0
+offset_top = 23.0
+offset_right = 329.0
+offset_bottom = 23.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 scale = Vector2(4, 4)
@@ -483,5 +494,6 @@ animation = &"walk_up"
 shape = SubResource("CircleShape2D_xq6wo")
 
 [node name="AdSpawner" parent="." instance=ExtResource("3_xq6wo")]
+position = Vector2(957, 61)
 
 [node name="Popups" parent="." instance=ExtResource("4_kc8ui")]

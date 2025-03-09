@@ -1,0 +1,194 @@
+[gd_scene load_steps=17 format=3 uid="uid://6svr8jhr004a"]
+
+[ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_cyx1x"]
+[ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_qfkig"]
+[ext_resource type="Script" uid="uid://dw5j2b1v1jgx7" path="res://src/user_interfaces/popups/popup_3.gd" id="3_cyx1x"]
+[ext_resource type="Texture2D" uid="uid://08qluxnq6yfq" path="res://assets/user_interfaces/Windows98like_Xbutton_unpressed.png" id="4_sniuq"]
+[ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_hwm54"]
+[ext_resource type="StyleBox" uid="uid://cvwa0qd2tv1cw" path="res://assets/user_interfaces/dropdown_theme/dropdown_theme1.tres" id="6_hwm54"]
+[ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="6_ma6ff"]
+[ext_resource type="Texture2D" uid="uid://du1ywiwun85ba" path="res://assets/user_interfaces/Windows98like_downarrow_unpressed.png" id="6_sniuq"]
+[ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="7_dukw7"]
+[ext_resource type="Script" uid="uid://debh2k44i4pxi" path="res://src/user_interfaces/popups/first_dropdown_button.gd" id="8_ma6ff"]
+
+[sub_resource type="Theme" id="Theme_j7vdm"]
+default_font = ExtResource("1_cyx1x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5a837"]
+texture = ExtResource("2_qfkig")
+
+[sub_resource type="Gradient" id="Gradient_csnjw"]
+colors = PackedColorArray(0, 0, 0.290196, 1, 0.0819579, 0.362911, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6xt77"]
+gradient = SubResource("Gradient_csnjw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ylp83"]
+texture = SubResource("GradientTexture2D_6xt77")
+
+[sub_resource type="Theme" id="Theme_7tlpt"]
+default_font = ExtResource("1_cyx1x")
+
+[node name="Popup3" type="Panel"]
+custom_minimum_size = Vector2(400, 300)
+offset_right = 472.0
+offset_bottom = 300.0
+theme = SubResource("Theme_j7vdm")
+theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
+script = ExtResource("3_cyx1x")
+
+[node name="TitleBar" type="Panel" parent="."]
+custom_minimum_size = Vector2(396, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ylp83")
+
+[node name="TitleBarText" type="RichTextLabel" parent="TitleBar"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 342.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 28
+text = "CAPTCHA"
+vertical_alignment = 1
+
+[node name="Close" type="TextureButton" parent="TitleBar"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -37.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 35.0
+grow_horizontal = 0
+texture_normal = ExtResource("4_sniuq")
+texture_pressed = ExtResource("5_hwm54")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="PopUpContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 59.0
+offset_right = 466.0
+offset_bottom = 294.0
+
+[node name="TextContainer" type="HBoxContainer" parent="PopUpContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="PromptContainer" type="VBoxContainer" parent="PopUpContainer/TextContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="PromptText" type="Label" parent="PopUpContainer/TextContainer/PromptContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "Match the CAPTCHA:"
+vertical_alignment = 1
+
+[node name="CaptchaNumberContainer" type="VBoxContainer" parent="PopUpContainer/TextContainer"]
+custom_minimum_size = Vector2(156, 0)
+layout_mode = 2
+
+[node name="CaptchaText" type="Label" parent="PopUpContainer/TextContainer/CaptchaNumberContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "3"
+vertical_alignment = 1
+
+[node name="DropdownContainer" type="HBoxContainer" parent="PopUpContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="DropdownMenu1Container" type="HBoxContainer" parent="PopUpContainer/DropdownContainer"]
+custom_minimum_size = Vector2(224, 0)
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="DropdownButton1" type="OptionButton" parent="PopUpContainer/DropdownContainer/DropdownMenu1Container"]
+layout_mode = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/hover_pressed = ExtResource("6_hwm54")
+theme_override_styles/hover = ExtResource("6_hwm54")
+theme_override_styles/pressed = ExtResource("6_hwm54")
+theme_override_styles/normal = ExtResource("6_hwm54")
+theme_override_icons/arrow = ExtResource("6_sniuq")
+selected = 0
+item_count = 10
+popup/item_0/text = "0"
+popup/item_0/id = 0
+popup/item_1/text = "1"
+popup/item_1/id = 1
+popup/item_2/text = "2"
+popup/item_2/id = 2
+popup/item_3/text = "3"
+popup/item_3/id = 3
+popup/item_4/text = "4"
+popup/item_4/id = 4
+popup/item_5/text = "5"
+popup/item_5/id = 5
+popup/item_6/text = "6"
+popup/item_6/id = 6
+popup/item_7/text = "7"
+popup/item_7/id = 7
+popup/item_8/text = "8"
+popup/item_8/id = 8
+popup/item_9/text = "9"
+popup/item_9/id = 9
+script = ExtResource("8_ma6ff")
+
+[node name="ButtonContainer" type="HBoxContainer" parent="PopUpContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+alignment = 1
+
+[node name="InnerButtonContaianer" type="VBoxContainer" parent="PopUpContainer/ButtonContainer"]
+custom_minimum_size = Vector2(175, 38)
+layout_mode = 2
+alignment = 1
+
+[node name="OKButton" type="TextureButton" parent="PopUpContainer/ButtonContainer/InnerButtonContaianer"]
+custom_minimum_size = Vector2(175, 38)
+layout_mode = 2
+texture_normal = ExtResource("6_ma6ff")
+texture_pressed = ExtResource("7_dukw7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="OKButtonText" type="RichTextLabel" parent="PopUpContainer/ButtonContainer/InnerButtonContaianer/OKButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 172.0
+offset_bottom = 35.0
+mouse_filter = 2
+theme = SubResource("Theme_7tlpt")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_cyx1x")
+theme_override_font_sizes/normal_font_size = 24
+text = "Confirm"
+horizontal_alignment = 1
+vertical_alignment = 1
