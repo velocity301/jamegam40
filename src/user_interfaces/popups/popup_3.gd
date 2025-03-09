@@ -2,7 +2,7 @@ extends Panel
 
 @onready var captcha_text: Label = $PopUpContainer/TextContainer/CaptchaNumberContainer/CaptchaText
 @onready var dropdown_button_1: OptionButton = $PopUpContainer/DropdownContainer/DropdownMenu1Container/DropdownButton1
-
+@onready var title_bar = $TitleBar/TitleBarText
 
 var is_dragging = false
 var drag_offset = Vector2()
@@ -22,6 +22,11 @@ func _ready():
 	captcha_text.text = str(answer)
 	start_countdown_timer(time_remaining)
 	
+func _process(delta: float) -> void:
+	update_title_timer()
+
+func update_title_timer():
+	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "CAPTCHA"
 
 func start_countdown_timer(time_remaining):
 	countdown_timer = Timer.new()
