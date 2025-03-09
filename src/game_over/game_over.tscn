@@ -1,18 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://c612cly1vowng"]
+[gd_scene load_steps=7 format=3 uid="uid://c612cly1vowng"]
 
 [ext_resource type="Script" uid="uid://chqr7l20ba24w" path="res://src/game_over/game_over.gd" id="1_wbn6y"]
 [ext_resource type="Texture2D" uid="uid://dmxy32cl22tme" path="res://assets/game_over/game_over_background.png" id="1_xyyyf"]
 [ext_resource type="PackedScene" uid="uid://dpjftqsryfuyc" path="res://src/main_menu/main_menu.tscn" id="2_1otmj"]
-[ext_resource type="Script" uid="uid://bdabit3gox17d" path="res://src/main_menu/exit_button.gd" id="3_1otmj"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11pkx"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_size = 5
-shadow_offset = Vector2(0, 4)
+[ext_resource type="Script" path="res://src/main_menu/exit_button.gd" id="3_1otmj"]
+[ext_resource type="FontFile" uid="uid://ssubgdd7nu0c" path="res://assets/user_interfaces/Fonts/Perfect DOS VGA 437.ttf" id="4_11pkx"]
+[ext_resource type="StyleBox" uid="uid://cupf0dhbwu6pn" path="res://assets/game_over/game_over.tres" id="5_3m7pg"]
 
 [node name="GameOver" type="Node2D"]
 script = ExtResource("1_wbn6y")
@@ -27,23 +20,32 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 825.0
-offset_top = 1003.0
-offset_right = 971.0
+offset_left = 856.0
+offset_top = 1002.0
+offset_right = 1069.0
 offset_bottom = 1045.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_11pkx")
-theme_override_styles/hover = SubResource("StyleBoxFlat_11pkx")
-theme_override_styles/normal = SubResource("StyleBoxFlat_11pkx")
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("4_11pkx")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/focus = ExtResource("5_3m7pg")
+theme_override_styles/hover_pressed = ExtResource("5_3m7pg")
+theme_override_styles/hover = ExtResource("5_3m7pg")
+theme_override_styles/pressed = ExtResource("5_3m7pg")
+theme_override_styles/normal = ExtResource("5_3m7pg")
 text = "Exit Game"
 script = ExtResource("3_1otmj")
 
 [node name="Score" type="Label" parent="."]
-offset_left = 1355.0
-offset_top = 812.0
-offset_right = 1395.0
-offset_bottom = 835.0
+offset_left = 1352.0
+offset_top = 803.0
+offset_right = 1392.0
+offset_bottom = 846.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_11pkx")
+theme_override_font_sizes/font_size = 42
