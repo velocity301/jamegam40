@@ -1,11 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://b60xsv70lb84m"]
+[gd_scene load_steps=16 format=3 uid="uid://b60xsv70lb84m"]
 
 [ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_pdx7j"]
 [ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_y0xra"]
 [ext_resource type="Texture2D" uid="uid://08qluxnq6yfq" path="res://assets/user_interfaces/Windows98like_Xbutton_unpressed.png" id="4_whpcr"]
+[ext_resource type="Texture2D" uid="uid://bfonfe5pywfgb" path="res://assets/user_interfaces/FloppyDisk_Icon.png" id="5_1v7u7"]
 [ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_r111u"]
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="6_4qkbt"]
 [ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="7_6enc1"]
+[ext_resource type="Texture2D" uid="uid://bhfv218uh6v22" path="res://assets/user_interfaces/Folder_Icon.png" id="8_whpcr"]
+[ext_resource type="Texture2D" uid="uid://dpnogjkt73pb4" path="res://assets/user_interfaces/MyComputer_Icon.png" id="9_r111u"]
 
 [sub_resource type="Theme" id="Theme_j7vdm"]
 default_font = ExtResource("1_pdx7j")
@@ -135,7 +138,7 @@ theme_override_constants/separation = 0
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_constants/separation = 12
-alignment = 2
+alignment = 1
 
 [node name="PromptTextContainer" type="VBoxContainer" parent="PopupContainer/PromptContainer"]
 custom_minimum_size = Vector2(360, 0)
@@ -153,8 +156,14 @@ Which system component should be repaired?
 autowrap_mode = 2
 
 [node name="PromptIconContainer" type="VBoxContainer" parent="PopupContainer/PromptContainer"]
-custom_minimum_size = Vector2(138, 0)
+custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
+alignment = 1
+
+[node name="InfectedSystem" type="TextureRect" parent="PopupContainer/PromptContainer/PromptIconContainer"]
+custom_minimum_size = Vector2(103, 69)
+layout_mode = 2
+texture = ExtResource("5_1v7u7")
 
 [node name="ButtonsContainer" type="HBoxContainer" parent="PopupContainer"]
 custom_minimum_size = Vector2(0, 100)
@@ -175,18 +184,14 @@ texture_pressed = ExtResource("7_6enc1")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Programs" type="VBoxContainer" parent="PopupContainer/ButtonsContainer"]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-alignment = 1
-
-[node name="ProgramsButton" type="TextureButton" parent="PopupContainer/ButtonsContainer/Programs"]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-texture_normal = ExtResource("6_4qkbt")
-texture_pressed = ExtResource("7_6enc1")
-ignore_texture_size = true
-stretch_mode = 0
+[node name="FilesIcon" type="TextureRect" parent="PopupContainer/ButtonsContainer/Files/FilesButton"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 85.0
+mouse_filter = 2
+texture = ExtResource("8_whpcr")
 
 [node name="Computer" type="VBoxContainer" parent="PopupContainer/ButtonsContainer"]
 custom_minimum_size = Vector2(120, 0)
@@ -200,3 +205,34 @@ texture_normal = ExtResource("6_4qkbt")
 texture_pressed = ExtResource("7_6enc1")
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="ComputerIcon" type="TextureRect" parent="PopupContainer/ButtonsContainer/Computer/ComputerButton"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 85.0
+mouse_filter = 2
+texture = ExtResource("9_r111u")
+
+[node name="Programs" type="VBoxContainer" parent="PopupContainer/ButtonsContainer"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="ProgramsButton" type="TextureButton" parent="PopupContainer/ButtonsContainer/Programs"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+texture_normal = ExtResource("6_4qkbt")
+texture_pressed = ExtResource("7_6enc1")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ComputerIcon2" type="TextureRect" parent="PopupContainer/ButtonsContainer/Programs/ProgramsButton"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 111.0
+offset_bottom = 85.0
+mouse_filter = 2
+texture = ExtResource("5_1v7u7")
