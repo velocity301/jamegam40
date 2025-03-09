@@ -1,5 +1,7 @@
 extends Panel
 
+signal popup_clear
+signal speed_up
 @onready var captcha_text: Label = $PopUpContainer/TextContainer/CaptchaNumberContainer/CaptchaText
 @onready var dropdown_button_1: OptionButton = $PopUpContainer/DropdownContainer/DropdownMenu1Container/DropdownButton1
 @onready var title_bar = $TitleBar/TitleBarText
@@ -55,10 +57,12 @@ func _on_ok_button_pressed():
 		queue_free()
 	
 func game_completed():
+	popup_clear.emit()
 	Global.add_score(1000*Global.game_speed*Global.combo_multiplier)# Close the window when OK is pressed
 	if Global.games_until_speed_increase == 0:
 		Global.increase_game_speed()
 		Global.games_until_speed_increase = Global.games_until_speed_increase_default
+		speed_up.emit()
 	else:
 		Global.games_until_speed_increase -= 1
 	queue_free()

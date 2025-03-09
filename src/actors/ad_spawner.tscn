@@ -64,7 +64,10 @@ func spawn_popup_pickup():
 		var player = get_parent().get_node(\"Player\")
 		if player:
 			popup_pickup.collected.connect(player.add_score)
-
+		
+		# Connect the signal from the popup pickup to the function in SoundBus
+		var sound_bus = get_tree().current_scene.get_node(\"SoundBus\")  # Path to SoundBus node
+		popup_pickup.connect(\"pickup_sound\", sound_bus._on_pickup_collected)
 		add_child(popup_pickup)
 
 func _on_animation_finished(anim_name: String):
@@ -264,4 +267,4 @@ offset = Vector2(0, 25.565)
 position = Vector2(0, -16)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_6qfsv")
-frame_progress = 0.691643
+frame_progress = 0.286162

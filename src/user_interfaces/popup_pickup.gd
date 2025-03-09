@@ -2,8 +2,10 @@ extends Area2D
 
 const POPUP_BASE_PATH = "res://src/user_interfaces/popups/popup_"
 
-signal collected  # Signal emitted when picked up
-
+signal pickup_sound  # Signal emitted when picked up
+signal collected
+signal popup_clear
+signal speed_up
 @onready var turret: AnimatedSprite2D =  $/root/Game/AdSpawner/Turret
 @onready var popups: Control = $/root/Game/Popups
 @onready var tween = get_tree().create_tween()
@@ -26,7 +28,8 @@ func _process(delta: float) -> void:
 	if countdown_timer.time_left <= Global.default_popup_time - 0.6:
 		$CollisionShape2D.disabled = false
 func _on_body_entered(body):
-	if body.is_in_group("player"):  
+	if body.is_in_group("player"):
+		pickup_sound.emit()
 		#collected.emit()  # Notify that it was picked up
 		spawn_popup_window(position+Vector2(957,61), countdown_timer.time_left)
 		queue_free()  # Remove the pickup
@@ -53,6 +56,11 @@ func spawn_popup_window(position, time_remaining):
 	popup_instance.time_remaining = time_remaining
 	popup_instance.position = position
 
+	var sound_bus = get_tree().current_scene.get_node("SoundBus")  # Path to SoundBus node
+	var speed_up_texture = get_tree().current_scene.get_node("Player/SpeedUpTexture")
+	popup_instance.connect("popup_clear", sound_bus._on_popup_clear)
+	popup_instance.connect("speed_up", sound_bus._on_speed_up)
+	popup_instance.connect("speed_up", speed_up_texture._on_speed_up)
 	# Add the popup to the UI node
 	popups.add_child(popup_instance)
 

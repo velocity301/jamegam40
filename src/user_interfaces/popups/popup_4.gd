@@ -9,6 +9,8 @@ var countdown_timer: Timer
 var rand_infected: int
 var sel_infected: int
 var selected_texture
+signal popup_clear
+signal speed_up
 
 @onready var title_bar = $TitleBar/TitleBarText
 @onready var files_texture = preload("res://assets/user_interfaces/Folder_Icon.png")
@@ -83,10 +85,12 @@ func _on_prog_button_pressed():
 		queue_free()
 		
 func game_completed():
+	popup_clear.emit()
 	Global.add_score(1000*Global.game_speed*Global.combo_multiplier)# Close the window when OK is pressed
 	if Global.games_until_speed_increase == 0:
 		Global.increase_game_speed()
 		Global.games_until_speed_increase = Global.games_until_speed_increase_default
+		speed_up.emit()
 	else:
 		Global.games_until_speed_increase -= 1
 	queue_free()
