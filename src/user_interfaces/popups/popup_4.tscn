@@ -83,7 +83,7 @@ theme_override_constants/separation = 0
 [node name="PromptContainer" type="HBoxContainer" parent="PopupContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 26
 alignment = 1
 
 [node name="PromptTextContainer" type="VBoxContainer" parent="PopupContainer/PromptContainer"]
