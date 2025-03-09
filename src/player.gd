@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 700.0
+@export var speed: float = 750.0
 @onready var sprite = $AnimatedSprite2D
 @onready var flash_timer = Timer.new()  # Create a Timer for flashing effect
 @onready var total_flash_timer = Timer.new()  # Timer for controlling total flash duration (1 second)

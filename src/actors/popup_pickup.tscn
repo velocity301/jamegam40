@@ -31,7 +31,7 @@ _bundled = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plr5k"]
-size = Vector2(61, 48)
+size = Vector2(88, 78)
 
 [node name="PopupPickup" type="Area2D"]
 script = ExtResource("1_v1f8m")
@@ -43,6 +43,6 @@ scale = Vector2(3, 2.556)
 texture = ExtResource("1_p7hw6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-3.5, 6)
+position = Vector2(-4, -2)
 shape = SubResource("RectangleShape2D_plr5k")
 disabled = true

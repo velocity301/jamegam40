@@ -7,7 +7,7 @@ extends VBoxContainer
 @onready var scroll_text_vbox = $"../ScrollTextVbox"
 @onready var ok_button = $"../../Button Container/OKButton"
 @onready var ok_button_text = $"../../Button Container/OKButton/OKButtonText"
-var scroll_speed = 60 *  Global.game_speed  # How much to scroll per button press
+var scroll_speed = 160 *  Global.game_speed  # How much to scroll per button press
 var min_handle_y # Minimum Y position for the handle
 var max_handle_y # Maximum Y position for the handle
 var normal_texture = preload("res://assets/user_interfaces/Windows98like_rectangle_unpressed.png")

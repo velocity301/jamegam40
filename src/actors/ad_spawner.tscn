@@ -10,7 +10,7 @@ script/source = "extends Node2D
 @export var popup_pickup_scene: PackedScene
 @export var popup_window_scene: PackedScene  # Assign this in the editor
 @export var spawn_area: Vector2 = Vector2(1920, 1080)
-@export var spawn_interval: float = 2.0 / Global.game_speed 
+@export var spawn_interval: float = 1.85 / Global.game_speed 
 @export var turret_sound_folder: String = \"res://assets/game_scene/sounds/turretfire/\"
 @onready var turret: AnimatedSprite2D = $Turret
 @onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer
