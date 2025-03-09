@@ -4,4 +4,5 @@ extends AudioStreamPlayer
 
 func _ready():
 	self.stream = background_music
+	self.stream.loop = true
 	self.play()
