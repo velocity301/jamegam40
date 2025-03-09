@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://chqr7l20ba24w" path="res://src/game_over/game_over.gd" id="1_wbn6y"]
 [ext_resource type="Texture2D" uid="uid://dmxy32cl22tme" path="res://assets/game_over/game_over_background.png" id="1_xyyyf"]
 [ext_resource type="PackedScene" uid="uid://dpjftqsryfuyc" path="res://src/main_menu/main_menu.tscn" id="2_1otmj"]
-[ext_resource type="Script" uid="uid://bdabit3gox17d" path="res://src/main_menu/exit_button.gd" id="3_1otmj"]
 [ext_resource type="FontFile" uid="uid://ssubgdd7nu0c" path="res://assets/user_interfaces/Fonts/Perfect DOS VGA 437.ttf" id="4_11pkx"]
 [ext_resource type="StyleBox" uid="uid://cupf0dhbwu6pn" path="res://assets/game_over/game_over.tres" id="5_3m7pg"]
+[ext_resource type="Script" uid="uid://cacu0dtfeyokf" path="res://src/game_over/exit_button_go.gd" id="6_3m7pg"]
 
 [node name="GameOver" type="Node2D"]
 script = ExtResource("1_wbn6y")
@@ -39,7 +39,7 @@ theme_override_styles/hover = ExtResource("5_3m7pg")
 theme_override_styles/pressed = ExtResource("5_3m7pg")
 theme_override_styles/normal = ExtResource("5_3m7pg")
 text = "Exit Game"
-script = ExtResource("3_1otmj")
+script = ExtResource("6_3m7pg")
 
 [node name="Score" type="Label" parent="."]
 offset_left = 1352.0

@@ -12,6 +12,7 @@ texture = ExtResource("1_o7ot1")
 
 [sub_resource type="SystemFont" id="SystemFont_axgno"]
 font_names = PackedStringArray("Microsoft Sans Serif")
+subpixel_positioning = 0
 keep_rounding_remainders = false
 oversampling = 0.3
 
