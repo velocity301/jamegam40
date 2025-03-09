@@ -10,7 +10,7 @@ var saved_position = self.position
 var saved_size: Vector2
 var time_remaining: float
 var countdown_timer: Timer
-var answer: int = randi_range(10,99)
+var answer: int = randi_range(0,9)
 #var is_maximized: bool = false
 
 func _ready():
@@ -41,9 +41,9 @@ func _on_timer_timeout():
 
 func _on_ok_button_pressed():
 	var captcha_digit_1 = str(dropdown_button_1.get_selected_id())
-	var captcha_digit_2 = str(dropdown_button_2.get_selected_id())
+	#var captcha_digit_2 = str(dropdown_button_2.get_selected_id())
 		#print(str(answer) == captcha_digit_1 + captcha_digit_2)
-	if str(answer) == captcha_digit_1 + captcha_digit_2:  
+	if str(answer) == captcha_digit_1:  
 		game_completed()
 	else:
 		Global.lives -= 1
