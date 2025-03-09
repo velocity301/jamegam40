@@ -2,7 +2,7 @@ extends Panel
 
 @onready var captcha_text: Label = $PopUpContainer/TextContainer/CaptchaNumberContainer/CaptchaText
 @onready var dropdown_button_1: OptionButton = $PopUpContainer/DropdownContainer/DropdownMenu1Container/DropdownButton1
-@onready var dropdown_button_2: OptionButton = $PopUpContainer/DropdownContainer/DropdownMenu2Container/DropdownButton2
+
 
 var is_dragging = false
 var drag_offset = Vector2()

@@ -4,7 +4,7 @@ const POPUP_BASE_PATH = "res://src/user_interfaces/popups/popup_"
 
 signal collected  # Signal emitted when picked up
 
-@onready var turret: AnimatedSprite2D = $AdSpawner/Turret
+@onready var turret: AnimatedSprite2D =  $/root/Game/AdSpawner/Turret
 @onready var popups: Control = $/root/Game/Popups
 @onready var tween = get_tree().create_tween()
 @export var popup_window_scene: PackedScene  # Reference to popup window scene, set in the inspector
