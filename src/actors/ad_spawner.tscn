@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://d1tvrd8ci0vkm"]
+[gd_scene load_steps=16 format=3 uid="uid://7a2vhqt0l7cy"]
 
 [ext_resource type="PackedScene" uid="uid://b4gsq3kjmybuk" path="res://src/actors/popup_pickup.tscn" id="1_bwita"]
+[ext_resource type="Texture2D" uid="uid://bdl3u3dxu2akc" path="res://assets/game_scene/Turret_SpriteSheet.png" id="2_n2plu"]
 
 [sub_resource type="GDScript" id="GDScript_k85bu"]
 script/source = "extends Node2D
@@ -65,7 +66,124 @@ _bundled = {
 "version": 3
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7soy"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(0, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lslma"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(63, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv437"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(126, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fytc"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(189, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra4no"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(252, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcy6g"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(315, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i0me"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(378, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gais"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(441, 0, 63, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4j03v"]
+atlas = ExtResource("2_n2plu")
+region = Rect2(504, 0, 63, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ra7w6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lslma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv437")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fytc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ra4no")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcy6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i0me")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gais")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4j03v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}],
+"loop": true,
+"name": &"Fire",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
 [node name="AdSpawner" type="Node2D"]
 script = SubResource("GDScript_k85bu")
 popup_pickup_scene = ExtResource("1_bwita")
 popup_window_scene = SubResource("PackedScene_v1f8m")
+
+[node name="Turret" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 55)
+scale = Vector2(2.2, 2.2)
+sprite_frames = SubResource("SpriteFrames_ra7w6")
+animation = &"Idle"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="."]

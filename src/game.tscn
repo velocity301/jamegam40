@@ -1,14 +1,13 @@
-[gd_scene load_steps=37 format=4 uid="uid://bcjw3akkhpobs"]
+[gd_scene load_steps=26 format=4 uid="uid://bcjw3akkhpobs"]
 
 [ext_resource type="Script" uid="uid://ckjulxc8ecig2" path="res://src/player.gd" id="1_7uq6d"]
 [ext_resource type="Script" uid="uid://dcnkki4yh7lcs" path="res://src/game.gd" id="1_bs6l1"]
 [ext_resource type="Script" uid="uid://xq8eiej0abtf" path="res://src/Global.gd" id="2_cdx1q"]
 [ext_resource type="Texture2D" uid="uid://b6thhcarsefa1" path="res://assets/game_scene/scifitiles-sheet.png" id="2_pk08u"]
 [ext_resource type="PackedScene" uid="uid://cpg0uk75jq6nm" path="res://src/user_interfaces/hud.tscn" id="2_wqvko"]
-[ext_resource type="PackedScene" uid="uid://d1tvrd8ci0vkm" path="res://ad_spawner.tscn" id="3_xq6wo"]
+[ext_resource type="PackedScene" uid="uid://7a2vhqt0l7cy" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
 [ext_resource type="PackedScene" uid="uid://bklmiib0cmfpl" path="res://src/user_interfaces/popups/popups.tscn" id="4_kc8ui"]
 [ext_resource type="Texture2D" uid="uid://cdie5rdlmqpgo" path="res://assets/game_scene/character_spritesheet.png" id="4_pk08u"]
-[ext_resource type="Texture2D" uid="uid://bdl3u3dxu2akc" path="res://assets/game_scene/Turret_SpriteSheet.png" id="8_4bcji"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wqvko"]
 texture = ExtResource("2_pk08u")
@@ -464,115 +463,6 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_xq6wo"]
 radius = 47.0956
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a7soy"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(0, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lslma"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(63, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sv437"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(126, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6fytc"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(189, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ra4no"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(252, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xcy6g"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(315, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0i0me"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(378, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2gais"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(441, 0, 63, 92)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4j03v"]
-atlas = ExtResource("8_4bcji")
-region = Rect2(504, 0, 63, 92)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_p8kkm"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lslma")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sv437")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6fytc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ra4no")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xcy6g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0i0me")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2gais")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4j03v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}],
-"loop": true,
-"name": &"Fire",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7soy")
-}],
-"loop": true,
-"name": &"Idle",
-"speed": 5.0
-}]
-
 [node name="Game" type="Node2D"]
 script = ExtResource("1_bs6l1")
 
@@ -605,13 +495,5 @@ shape = SubResource("CircleShape2D_xq6wo")
 
 [node name="AdSpawner" parent="." instance=ExtResource("3_xq6wo")]
 position = Vector2(957, 61)
-
-[node name="Turret" type="AnimatedSprite2D" parent="AdSpawner"]
-position = Vector2(1, 55)
-scale = Vector2(2.2, 2.2)
-sprite_frames = SubResource("SpriteFrames_p8kkm")
-animation = &"Fire"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="AdSpawner"]
 
 [node name="Popups" parent="." instance=ExtResource("4_kc8ui")]
