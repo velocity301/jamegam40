@@ -4,13 +4,13 @@ const POPUP_BASE_PATH = "res://src/user_interfaces/popups/popup_"
 
 signal collected  # Signal emitted when picked up
 
+@onready var turret: AnimatedSprite2D = $AdSpawner/Turret
 @onready var popups: Control = $/root/Game/Popups
 @onready var tween = get_tree().create_tween()
 @export var popup_window_scene: PackedScene  # Reference to popup window scene, set in the inspector
 var PopupScene = preload("res://src/user_interfaces/popups/popup_2.tscn")
 var countdown_timer: Timer
 var timer_duration = Global.default_popup_time
-
 
 func _ready():
 	connect("body_entered", _on_body_entered)
@@ -19,8 +19,10 @@ func _ready():
 	move_to_target(target_position)
 
 func _process(delta: float) -> void:
-	pass
-
+	if countdown_timer.time_left > Global.default_popup_time - 0.6:
+		$CollisionShape2D.disabled = true
+	if countdown_timer.time_left <= Global.default_popup_time - 0.6:
+		$CollisionShape2D.disabled = false
 func _on_body_entered(body):
 	if body.is_in_group("player"):  
 		#collected.emit()  # Notify that it was picked up

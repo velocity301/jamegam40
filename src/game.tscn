@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://xq8eiej0abtf" path="res://src/Global.gd" id="2_cdx1q"]
 [ext_resource type="Texture2D" uid="uid://b6thhcarsefa1" path="res://assets/game_scene/scifitiles-sheet.png" id="2_pk08u"]
 [ext_resource type="PackedScene" uid="uid://cpg0uk75jq6nm" path="res://src/user_interfaces/hud.tscn" id="2_wqvko"]
-[ext_resource type="PackedScene" uid="uid://d1tvrd8ci0vkm" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
+[ext_resource type="PackedScene" uid="uid://d1tvrd8ci0vkm" path="res://ad_spawner.tscn" id="3_xq6wo"]
 [ext_resource type="PackedScene" uid="uid://bklmiib0cmfpl" path="res://src/user_interfaces/popups/popups.tscn" id="4_kc8ui"]
 [ext_resource type="Texture2D" uid="uid://cdie5rdlmqpgo" path="res://assets/game_scene/character_spritesheet.png" id="4_pk08u"]
 [ext_resource type="Texture2D" uid="uid://bdl3u3dxu2akc" path="res://assets/game_scene/Turret_SpriteSheet.png" id="8_4bcji"]
@@ -529,6 +529,36 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4j03v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7soy")
 }],
 "loop": true,
 "name": &"Fire",
@@ -580,7 +610,8 @@ position = Vector2(957, 61)
 position = Vector2(1, 55)
 scale = Vector2(2.2, 2.2)
 sprite_frames = SubResource("SpriteFrames_p8kkm")
-animation = &"Idle"
-frame_progress = 0.250659
+animation = &"Fire"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="AdSpawner"]
 
 [node name="Popups" parent="." instance=ExtResource("4_kc8ui")]
