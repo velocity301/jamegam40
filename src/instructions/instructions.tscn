@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://pxp4qbh6kl1s"]
+[gd_scene load_steps=15 format=3 uid="uid://pxp4qbh6kl1s"]
 
 [ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_7hku0"]
 [ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_v1v4d"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_vqn45"]
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="6_w6usu"]
 [ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="7_0w86c"]
+[ext_resource type="Texture2D" uid="uid://bhsrem0a8novm" path="res://assets/game_scene/popup_pickup_sprite.png" id="8_v1v4d"]
 
 [sub_resource type="Theme" id="Theme_j7vdm"]
 default_font = ExtResource("1_7hku0")
@@ -28,7 +29,7 @@ default_font = ExtResource("1_7hku0")
 
 [node name="Instructions" type="Panel"]
 offset_right = 347.0
-offset_bottom = 320.0
+offset_bottom = 360.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
 script = ExtResource("3_uje55")
@@ -116,8 +117,16 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 17
-text = "Mr. Malware is out of control! He's unleashed his Malware Cannon XT-Ω Ultra 9999999™, a chaotic digital weapon capable of corrupting everything in its path. With every blast, your system is on the brink of total meltdown! Delete as many ads as you can before you're overwhelmed!
+text = "Mr. Malware is out of control! He's unleashed his Malware Cannon XT-Ω Ultra 9999999™, a chaotic digital weapon capable of corrupting everything in its path. With every blast, your system is on the brink of total meltdown! Collect and Delete as many ads 
+
+
+as you can before you're overwhelmed!
 
 Move your character with WASD
 Complete Popups with your Mouse!"
 autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(173, 225.5)
+scale = Vector2(1.5625, 1.40625)
+texture = ExtResource("8_v1v4d")

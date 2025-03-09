@@ -28,7 +28,7 @@ default_font = ExtResource("1_efko8")
 
 [node name="Credits" type="Panel"]
 offset_right = 347.0
-offset_bottom = 261.0
+offset_bottom = 311.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
 script = ExtResource("3_t426q")
@@ -121,5 +121,7 @@ UI Coding/UI Direction: Milan Thakkar
 Art and Style Assets: Brandon Hawk
 Lead Game Designer/Writer/Voice: Kuba Pich
 Additional Graphic Design: Sammy Worrin
-Music: Arcade Music Loop.wav by joshuaempyre -- https://freesound.org/s/251461/ -- License: Attribution 4.0"
+Music: Arcade Music Loop.wav by joshuaempyre -- https://freesound.org/s/251461/ -- License: Attribution 4.0
+
+Playtesters: Kalopsia, Eluvians, Gaius5"
 autowrap_mode = 2
