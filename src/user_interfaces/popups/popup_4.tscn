@@ -163,7 +163,6 @@ alignment = 1
 [node name="InfectedSystem" type="TextureRect" parent="PopupContainer/PromptContainer/PromptIconContainer"]
 custom_minimum_size = Vector2(103, 69)
 layout_mode = 2
-texture = ExtResource("5_1v7u7")
 
 [node name="ButtonsContainer" type="HBoxContainer" parent="PopupContainer"]
 custom_minimum_size = Vector2(0, 100)
