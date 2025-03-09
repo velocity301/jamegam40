@@ -13,8 +13,9 @@ func _ready():
 	print(time_remaining)
 	# Connect the buttons to their respective functions
 	$TitleBar/Close.connect("pressed", _on_close_button_pressed)
-	#$OKButton.connect("pressed", _on_ok_button_pressed)
-	
+	$PopupContainer/ButtonsContainer/Files/FilesButton.connect("pressed", _on_files_button_pressed)
+	$PopupContainer/ButtonsContainer/Computer/ComputerButton.connect("pressed", _on_comp_button_pressed)
+	$PopupContainer/ButtonsContainer/Programs/ProgramsButton.connect("pressed", _on_prog_button_pressed)
 	start_countdown_timer(time_remaining)
 	
 func _process(delta: float) -> void:
@@ -39,7 +40,13 @@ func _on_timer_timeout():
 func update_title_timer():
 	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "🛑 WARNING! VIRUS DETECTED! 🛑"
 
-func _on_ok_button_pressed():
+func _on_files_button_pressed():
+	game_completed()
+
+func _on_comp_button_pressed():
+	game_completed()
+	
+func _on_prog_button_pressed():
 	game_completed()
 	
 func game_completed():
