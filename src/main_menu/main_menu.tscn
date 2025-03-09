@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dpjftqsryfuyc"]
+[gd_scene load_steps=15 format=3 uid="uid://dpjftqsryfuyc"]
 
 [ext_resource type="Texture2D" uid="uid://m5xafttff4le" path="res://assets/main_menu/main_menu_background.png" id="1_o7ot1"]
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="2_wrmdx"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://b8i4ff8kf6o83" path="res://src/main_menu/start_button.gd" id="3_i261q"]
 [ext_resource type="Script" uid="uid://dhpom8yxljtga" path="res://src/main_menu/audio_stream_player.gd" id="4_no1ax"]
 [ext_resource type="Script" uid="uid://bdabit3gox17d" path="res://src/main_menu/exit_button.gd" id="4_pwul8"]
+[ext_resource type="Texture2D" uid="uid://cufdmwh8xa27x" path="res://assets/game_scene/MadScientist_character.png" id="7_b2bbe"]
+[ext_resource type="Script" uid="uid://1gwpfpdiy5vt" path="res://src/main_menu/scientist_sprite.gd" id="8_axgno"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ri33q"]
 texture = ExtResource("1_o7ot1")
@@ -15,6 +17,35 @@ font_names = PackedStringArray("Microsoft Sans Serif")
 subpixel_positioning = 0
 keep_rounding_remainders = false
 oversampling = 0.3
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfw2u"]
+atlas = ExtResource("7_b2bbe")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcgge"]
+atlas = ExtResource("7_b2bbe")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ujc7"]
+atlas = ExtResource("7_b2bbe")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_axgno"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfw2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcgge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ujc7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -103,3 +134,9 @@ offset_right = 1915.0
 offset_bottom = 1081.0
 mouse_filter = 2
 color = Color(0, 0.141176, 1, 1)
+
+[node name="ScientistSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(1705, 853)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_axgno")
+script = ExtResource("8_axgno")
