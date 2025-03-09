@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_pdx7j"]
 [ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_y0xra"]
+[ext_resource type="Script" uid="uid://bf3gn14c0mguw" path="res://src/user_interfaces/popups/popup_4.gd" id="3_whpcr"]
 [ext_resource type="Texture2D" uid="uid://08qluxnq6yfq" path="res://assets/user_interfaces/Windows98like_Xbutton_unpressed.png" id="4_whpcr"]
 [ext_resource type="Texture2D" uid="uid://bfonfe5pywfgb" path="res://assets/user_interfaces/FloppyDisk_Icon.png" id="5_1v7u7"]
 [ext_resource type="Texture2D" uid="uid://b70a2hey6ikjx" path="res://assets/user_interfaces/Windows98like_Xbutton_pressed.png" id="5_r111u"]
@@ -15,61 +16,6 @@ default_font = ExtResource("1_pdx7j")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5a837"]
 texture = ExtResource("2_y0xra")
-
-[sub_resource type="GDScript" id="GDScript_8gctm"]
-script/source = "extends Panel
-
-var is_dragging = false
-var drag_offset = Vector2()
-var saved_position = self.position
-var saved_size: Vector2
-var time_remaining: float
-var countdown_timer: Timer
-@onready var title_bar = $TitleBar/TitleBarText
-#var is_maximized: bool = false
-
-func _ready():
-	print(time_remaining)
-	# Connect the buttons to their respective functions
-	$TitleBar/Close.connect(\"pressed\", _on_close_button_pressed)
-	#$OKButton.connect(\"pressed\", _on_ok_button_pressed)
-	
-	start_countdown_timer(time_remaining)
-	
-func _process(delta: float) -> void:
-	update_title_timer()
-
-func start_countdown_timer(time_remaining):
-	countdown_timer = Timer.new()
-	countdown_timer.wait_time = time_remaining  # Set timer to tick every second
-	countdown_timer.one_shot = false  # Set it to repeat
-	countdown_timer.autostart = true  # Start the timer automatically
-	add_child(countdown_timer)  # Add the timer as a child node
-	countdown_timer.connect(\"timeout\", _on_timer_timeout)
-	
-func _on_close_button_pressed():
-	Global.lives -= 1 # Subtract health and close the window
-	queue_free()
-
-func _on_timer_timeout():
-	Global.lives -= 1
-	queue_free()
-
-func update_title_timer():
-	title_bar.text = \"(\" + str(int(countdown_timer.time_left)) + \") \" + \"VIRUS FOUND ON YOUR COMPUTER!\"
-
-func _on_ok_button_pressed():
-	game_completed()
-	
-func game_completed():
-	Global.add_score(1000*Global.game_speed*Global.combo_multiplier)# Close the window when OK is pressed
-	if Global.games_until_speed_increase == 0:
-		Global.increase_game_speed()
-		Global.games_until_speed_increase = Global.games_until_speed_increase_default
-	else:
-		Global.games_until_speed_increase -= 1
-	queue_free()
-"
 
 [sub_resource type="Gradient" id="Gradient_csnjw"]
 colors = PackedColorArray(0, 0, 0.290196, 1, 0.0819579, 0.362911, 1, 1)
@@ -86,7 +32,7 @@ offset_right = 531.0
 offset_bottom = 311.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
-script = SubResource("GDScript_8gctm")
+script = ExtResource("3_whpcr")
 
 [node name="TitleBar" type="Panel" parent="."]
 custom_minimum_size = Vector2(396, 20)

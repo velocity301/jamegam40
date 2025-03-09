@@ -14,7 +14,7 @@ var selected_texture
 @onready var files_texture = preload("res://assets/user_interfaces/Folder_Icon.png")
 @onready var comp_texture = preload("res://assets/user_interfaces/MyComputer_Icon.png")
 @onready var prog_texture = preload("res://assets/user_interfaces/FloppyDisk_Icon.png")
-
+@onready var infected_texrect = $PopupContainer/PromptContainer/PromptIconContainer/InfectedSystem
 
 func _ready():
 	print(time_remaining)
@@ -40,7 +40,7 @@ func _set_infected_part():
 		selected_texture = prog_texture
 	print("Randomly Selected:", rand_infected, " | Texture:", selected_texture)  # Debugging
 	
-	$PopupContainer/PromptContainer/PromptIconContainer/InfectedSystem.texture = selected_texture
+	infected_texrect.texture = selected_texture
 
 func start_countdown_timer(time_remaining):
 	countdown_timer = Timer.new()
@@ -76,7 +76,7 @@ func _on_comp_button_pressed():
 		queue_free()
 		
 func _on_prog_button_pressed():
-	if (rand_infected == 2):
+	if (rand_infected == 3):
 		game_completed()
 	else:
 		Global.lives -= 1
