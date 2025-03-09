@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 	update_title_timer()
 
 func update_title_timer():
-	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "CAPTCHA"
+	title_bar.text = "(" + str(int(countdown_timer.time_left)) + ") " + "🔒 SECURITY CHECK REQUIRED"
 
 func start_countdown_timer(time_remaining):
 	countdown_timer = Timer.new()
