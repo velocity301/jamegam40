@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cno5qmq3dwv4j"]
+[gd_scene load_steps=5 format=3 uid="uid://cg12ee3u0jhsb"]
 
 [ext_resource type="Texture2D" uid="uid://sew76jgpt3dr" path="res://assets/user_interfaces/Windows98like_rectangle_unpressed.png" id="1_n1ov5"]
 [ext_resource type="Texture2D" uid="uid://mopb822m7rsu" path="res://assets/user_interfaces/Windows98like_rectangle_pressed.png" id="2_iloeh"]

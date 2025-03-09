@@ -3,10 +3,12 @@ extends AudioStreamPlayer
 @onready var popup_clear_sound = preload("res://assets/game_scene/sounds/popup_clear.mp3")
 @onready var speed_up_sound = preload("res://assets/game_scene/sounds/speed_up.mp3")
 @onready var startup_sound = preload("res://assets/game_scene/sounds/MrMalware/Mr Malware Start Sound.mp3")
+@onready var background_music = preload("res://assets/game_scene/sounds/joshuaempyre__arcade-music-loop.wav")
 
 func _ready():
 	self.stream = startup_sound
 	self.play()
+	
 
 # Function in SoundBus to play the sound
 func _on_pickup_collected():

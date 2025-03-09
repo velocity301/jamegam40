@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bvdtvbtggghpu"]
+[gd_scene load_steps=14 format=3 uid="uid://cno5qmq3dwv4j"]
 
 [ext_resource type="FontFile" uid="uid://5tbsv8l684np" path="res://assets/user_interfaces/Fonts/Windows Regular.ttf" id="1_efko8"]
 [ext_resource type="Texture2D" uid="uid://ckfyvph1ganxk" path="res://assets/user_interfaces/Windows98like_background.png" id="2_q0wwp"]
@@ -28,7 +28,7 @@ default_font = ExtResource("1_efko8")
 
 [node name="Credits" type="Panel"]
 offset_right = 347.0
-offset_bottom = 220.0
+offset_bottom = 261.0
 theme = SubResource("Theme_j7vdm")
 theme_override_styles/panel = SubResource("StyleBoxTexture_5a837")
 script = ExtResource("3_t426q")
@@ -120,6 +120,6 @@ text = "Lead Programmer/Game Designer: Zain Ali
 UI Coding/UI Direction: Milan Thakkar
 Art and Style Assets: Brandon Hawk
 Lead Game Designer/Writer/Voice: Kuba Pich
-Music: Filip Koperwas
-Additional Graphic Design: Sammy Worrin"
+Additional Graphic Design: Sammy Worrin
+Music: Arcade Music Loop.wav by joshuaempyre -- https://freesound.org/s/251461/ -- License: Attribution 4.0"
 autowrap_mode = 2
