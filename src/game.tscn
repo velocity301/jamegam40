@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=4 uid="uid://bcjw3akkhpobs"]
+[gd_scene load_steps=30 format=4 uid="uid://bcjw3akkhpobs"]
 
 [ext_resource type="Script" uid="uid://ckjulxc8ecig2" path="res://src/player.gd" id="1_7uq6d"]
 [ext_resource type="Script" uid="uid://dcnkki4yh7lcs" path="res://src/game.gd" id="1_bs6l1"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://7a2vhqt0l7cy" path="res://src/actors/ad_spawner.tscn" id="3_xq6wo"]
 [ext_resource type="PackedScene" uid="uid://bklmiib0cmfpl" path="res://src/user_interfaces/popups/popups.tscn" id="4_kc8ui"]
 [ext_resource type="Texture2D" uid="uid://cdie5rdlmqpgo" path="res://assets/game_scene/character_spritesheet.png" id="4_pk08u"]
+[ext_resource type="Script" uid="uid://bk8u0bdbmd4dm" path="res://src/mr_malware.gd" id="4_qiocs"]
 [ext_resource type="Texture2D" uid="uid://r38ntpl6hlci" path="res://assets/game_scene/SpeedUp_Text.png" id="7_uktfx"]
 [ext_resource type="Script" uid="uid://birmma2u5s1jw" path="res://src/speed_up_texture.gd" id="8_y2hwx"]
 [ext_resource type="Script" uid="uid://cb23vmtq5fm64" path="res://src/sound_bus.gd" id="9_4bcji"]
@@ -474,6 +475,9 @@ script = ExtResource("2_cdx1q")
 
 [node name="SoundBus" type="AudioStreamPlayer" parent="."]
 script = ExtResource("9_4bcji")
+
+[node name="MrMalware" type="AudioStreamPlayer" parent="."]
+script = ExtResource("4_qiocs")
 
 [node name="HUD" parent="." instance=ExtResource("2_wqvko")]
 offset_left = 329.0

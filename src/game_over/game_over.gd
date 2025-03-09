@@ -4,6 +4,10 @@ extends Node2D
 @onready var score: Label = $Score
 
 var input_enabled = false  # Track if input is allowed
+@onready var audio_player_1 = AudioStreamPlayer.new()  # Create the first audio player node
+@onready var audio_player_2 = AudioStreamPlayer.new()  # Create the second audio player node
+var sound_1: AudioStream  # Declare variable for the first sound
+var sound_2: AudioStream  # Declare variable for the second sound
 
 func _ready():
 	# Create a timer to delay input
@@ -14,6 +18,23 @@ func _ready():
 	add_child(input_timer)  # Add the timer as a child node
 	input_timer.start()  # Start the timer
 	score.text = str(Global.score)
+
+	# Load the first sound from the file path
+	var sound_1_filepath = "res://assets/game_scene/sounds/game over.mp3"  # Path to your first sound
+	sound_1 = load(sound_1_filepath)  # Load the first sound file
+
+	# Load the second sound from the file path
+	var sound_2_filepath = "res://assets/game_scene/sounds/BSOD.wav"  # Path to your second sound
+	sound_2 = load(sound_2_filepath)  # Load the second sound file
+
+	# Set the sounds and play them
+	audio_player_1.stream = sound_1  # Set the first sound to be played
+	add_child(audio_player_1)  # Add the first audio player to the node tree
+	audio_player_1.play()  # Play the first sound
+
+	audio_player_2.stream = sound_2  # Set the second sound to be played
+	add_child(audio_player_2)  # Add the second audio player to the node tree
+	audio_player_2.play()  # Play the second sound when the scene is ready
 
 func _enable_input():
 	input_enabled = true  # Allow input after the timer runs out
