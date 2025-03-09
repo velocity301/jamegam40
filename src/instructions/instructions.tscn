@@ -127,6 +127,6 @@ Complete Popups with your Mouse!"
 autowrap_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(166, 275)
+position = Vector2(167, 249)
 scale = Vector2(1.5625, 1.40625)
 texture = ExtResource("8_v1v4d")
